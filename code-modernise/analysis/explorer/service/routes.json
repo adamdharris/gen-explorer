@@ -1,0 +1,43 @@
+{
+  "version": "2026-11-13.1",
+  "note": "The route table of the explorer service (research note section 5.6; layer-states-design.md, 'Service: one vote path'). The first route that matches wins, so the P0 route comes before the default route. An open item keeps its route ID and this version. 'page_only': a vote whose via is not 'explorer page' is refused, so an agent cannot vote on the step. 'fields': the fields that a vote may carry, with their allowed values. A blind-sample vote counts toward a quorum only on a step with 'blind_counts': true (open question: none has it yet). The roles Approver, Policy owner and Data owner have no member in people.json until a person names them.",
+  "routes": {
+    "rule-review-p0": {
+      "when": {"type": "rule_review", "priority": ["P0"]},
+      "steps": [
+        {"id": "sme-group", "role": "SME", "quorum": 2, "reason_required": true, "page_only": true}
+      ]
+    },
+    "rule-review-default": {
+      "when": {"type": "rule_review"},
+      "steps": [
+        {"id": "sme", "role": "SME", "quorum": 1, "reason_required": false}
+      ]
+    },
+    "decision-review-group": {
+      "when": {"type": "decision_review"},
+      "steps": [
+        {"id": "sme-group", "role": "SME", "quorum": 2, "reason_required": true, "page_only": true,
+         "fields": {"hit_policy": ["UNIQUE", "ANY", "PRIORITY", "FIRST", "COLLECT", "RULE ORDER", "OUTPUT ORDER"]}}
+      ]
+    },
+    "approval-table": {
+      "when": {"type": "approval", "prefix": ["TBL-"]},
+      "steps": [
+        {"id": "approver", "role": "Approver", "quorum": 1, "reason_required": true, "page_only": true}
+      ]
+    },
+    "approval-policy": {
+      "when": {"type": "approval", "prefix": ["POL-"]},
+      "steps": [
+        {"id": "policy-owner", "role": "Policy owner", "quorum": 1, "reason_required": true, "page_only": true}
+      ]
+    },
+    "approval-operations": {
+      "when": {"type": "approval", "prefix": ["OPS-"]},
+      "steps": [
+        {"id": "data-owner", "role": "Data owner", "quorum": 1, "reason_required": true, "page_only": true}
+      ]
+    }
+  }
+}

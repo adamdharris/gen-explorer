@@ -1,0 +1,985 @@
+[
+ {
+  "term": "CA Gen view",
+  "aliases": [
+   "import view",
+   "export view",
+   "entity action view"
+  ],
+  "definition": "A named set of attribute values in a CA Gen block. An import view receives data from the caller, an export view returns data, and an entity action view holds the rows that the block reads or writes.",
+  "edition": "public",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "https://techdocs.broadcom.com/us/en/ca-mainframe-software/devops/ca-gen.html"
+  ]
+ },
+ {
+  "term": "USE and SET ... USING",
+  "aliases": [
+   "USE call",
+   "SET USING",
+   "USING call"
+  ],
+  "definition": "The two ways that one CA Gen block calls another. USE is a statement; SET ... USING calls a block inside a SET statement. A map that counts only USE misses calls and can make live logic look dead.",
+  "edition": "public",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "https://techdocs.broadcom.com/us/en/ca-mainframe-software/devops/ca-gen.html"
+  ]
+ },
+ {
+  "term": "External action block",
+  "aliases": [
+   "EAB"
+  ],
+  "definition": "A CA Gen block whose logic is hand-written outside the model, in COBOL or Java, so an export of the model shows only its signature.",
+  "edition": "public",
+  "audience": [
+   "eng",
+   "ba"
+  ],
+  "sources": [
+   "https://techdocs.broadcom.com/us/en/ca-mainframe-software/devops/ca-gen.html"
+  ]
+ },
+ {
+  "term": "Subject area",
+  "aliases": [
+   "subject areas"
+  ],
+  "definition": "A set of entity types that a CA Gen model groups together.",
+  "edition": "public",
+  "audience": [
+   "ba",
+   "eng"
+  ],
+  "sources": [
+   "https://techdocs.broadcom.com/us/en/ca-mainframe-software/devops/ca-gen.html"
+  ]
+ },
+ {
+  "term": "Entry and exit criteria",
+  "aliases": [
+   "entry criteria",
+   "exit criteria"
+  ],
+  "definition": "Checkable conditions in the brief that must be true before a phase starts and before it ends. Commands may tick them but not reword them.",
+  "edition": "public",
+  "audience": [
+   "ba",
+   "eng"
+  ],
+  "sources": [
+   "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/commands/modernize-brief.md"
+  ]
+ },
+ {
+  "term": "Strangler fig",
+  "aliases": [
+   "strangler pattern",
+   "strangler-fig"
+  ],
+  "definition": "A migration that replaces a system one part at a time, lowest risk and fewest dependencies first, while the rest keeps running.",
+  "edition": "public",
+  "audience": [
+   "ba",
+   "eng"
+  ],
+  "sources": [
+   "https://martinfowler.com/bliki/StranglerFigApplication.html",
+   "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/commands/modernize-brief.md"
+  ]
+ },
+ {
+  "term": "Strangler phase",
+  "aliases": [],
+  "definition": "The phase in which a block or domain would be replaced under a strangler-fig plan, taken from the modernisation brief. A map of the system can colour each part by its phase.",
+  "edition": "internal",
+  "audience": [
+   "ba",
+   "eng"
+  ],
+  "sources": [
+   "analysis/explorer/README.md",
+   "analysis/explorer/index.html"
+  ]
+ },
+ {
+  "term": "Shared-schema strangler",
+  "aliases": [
+   "shared schema"
+  ],
+  "definition": "A strangler in which the new code reads and writes the existing tables and keeps their column formats, so the old readers keep working. Cleaner formats live only in the new domain model behind a mapping.",
+  "edition": "public",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "https://microservices.io/patterns/data/shared-database.html"
+  ]
+ },
+ {
+  "term": "Compatibility layer",
+  "aliases": [],
+  "definition": "Old read interfaces kept in place over the same data, so that outside callers keep working while the new system takes over. Each one retires when its last caller has moved.",
+  "edition": "public",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "https://martinfowler.com/articles/patterns-legacy-displacement/",
+   "https://microservices.io/patterns/refactoring/anti-corruption-layer.html"
+  ]
+ },
+ {
+  "term": "Seam",
+  "aliases": [
+   "seams"
+  ],
+  "definition": "In the sense of Michael Feathers, a place where you can change the behaviour of a program without editing the code in that place. In a migration, a seam is also a boundary, such as a file interface, a read API or an event, where one side can be replaced without the other side knowing.",
+  "edition": "public",
+  "audience": [
+   "eng",
+   "ba"
+  ],
+  "sources": [
+   "https://martinfowler.com/bliki/LegacySeam.html",
+   "https://martinfowler.com/articles/patterns-legacy-displacement/"
+  ]
+ },
+ {
+  "term": "Transactional outbox",
+  "aliases": [
+   "transactional outbox pattern"
+  ],
+  "definition": "A pattern in which a service writes an event to a table in the same transaction as its data change, and a separate process publishes it. It breaks a call cycle without losing events.",
+  "edition": "public",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "https://microservices.io/patterns/data/transactional-outbox.html"
+  ]
+ },
+ {
+  "term": "Characterisation test",
+  "aliases": [
+   "characterization test",
+   "golden master test",
+   "golden master"
+  ],
+  "definition": "A test that records what the legacy code actually does, with literal inputs and outputs, so a rewrite can be proven to do the same. The legacy is the oracle; a difference from the spec is flagged separately.",
+  "edition": "public",
+  "audience": [
+   "eng",
+   "ba"
+  ],
+  "sources": [
+   "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/agents/test-engineer.md",
+   "https://michaelfeathers.silvrback.com/characterization-testing"
+  ]
+ },
+ {
+  "term": "Canary (deliberate break)",
+  "aliases": [
+   "deliberate break"
+  ],
+  "definition": "A deliberate one-line break in the new code, for example a changed rounding mode, that must turn the tests red. It proves that the tests can fail. It is not the same as a canary release, in which a small group of users gets the new version first.",
+  "edition": "public",
+  "audience": [
+   "eng",
+   "ba"
+  ],
+  "sources": [
+   "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/commands/modernize-verify.md"
+  ]
+ },
+ {
+  "term": "Equivalence case",
+  "aliases": [
+   "cases.json",
+   "EQUIVALENCE.json"
+  ],
+  "definition": "A pair of saved outputs, old and new, from the same input, compared byte for byte with declared masks and an optional small numeric tolerance. Only a person can approve a difference, with a reason.",
+  "edition": "public",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/scripts/compare.py"
+  ]
+ },
+ {
+  "term": "Dual-execution diff",
+  "aliases": [
+   "dual run",
+   "dual execution"
+  ],
+  "definition": "Run the same transaction or job on the old system and on the new code, on copies of the same data, then compare the resulting rows and files.",
+  "edition": "public",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/commands/modernize-transform.md"
+  ]
+ },
+ {
+  "term": "Fresh inputs",
+  "aliases": [
+   "fresh-input check"
+  ],
+  "definition": "At least ten new inputs that the development did not use (boundaries, empty, large, unusual order) run on old and new and compared again, so a suite that only passes its own cases is caught.",
+  "edition": "public",
+  "audience": [
+   "eng",
+   "ba"
+  ],
+  "sources": [
+   "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/commands/modernize-verify.md"
+  ]
+ },
+ {
+  "term": "Delta catalog",
+  "aliases": [
+   "DELTA_CATALOG.md",
+   "delta card"
+  ],
+  "definition": "The list of breaking and behavioural changes between two versions of the same technology that this code actually hits, each with its file and line, a fix class (mechanical or judgement) and its blast radius.",
+  "edition": "public",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/agents/version-delta-analyst.md"
+  ]
+ },
+ {
+  "term": "Silent delta",
+  "aliases": [
+   "behavioural-silent delta",
+   "behavioral-silent delta"
+  ],
+  "definition": "A version change that compiles and runs but gives a different result, for example in collation, encoding, dates or serialisation. Each one needs a characterisation test before the code is touched.",
+  "edition": "public",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/agents/version-delta-analyst.md"
+  ]
+ },
+ {
+  "term": "Pilot and playbook",
+  "aliases": [
+   "PLAYBOOK.md"
+  ],
+  "definition": "The first representative unit built end to end before any fan-out, and the written recipe it proves. Later agents follow the playbook and report its gaps.",
+  "edition": "public",
+  "audience": [
+   "eng",
+   "ba"
+  ],
+  "sources": [
+   "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/commands/modernize-uplift.md"
+  ]
+ },
+ {
+  "term": "Baseline",
+  "aliases": [
+   "BASELINE.md"
+  ],
+  "definition": "The per-test results of the existing suite on the old version, read from the runner's own result files, which the new version must reproduce.",
+  "edition": "public",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/scripts/baseline_diff.py"
+  ]
+ },
+ {
+  "term": "Circuit breaker",
+  "aliases": [],
+  "definition": "A stop that ends a batch run when too many items fail, for example when a batch builds less than two thirds of its units.",
+  "edition": "public",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/workflows/uplift-migrate.js"
+  ]
+ },
+ {
+  "term": "Scope boundary",
+  "aliases": [
+   "Check 6"
+  ],
+  "definition": "The preflight check of whether the code is part of a larger codebase: the calls that leave it, which the map will miss, and the outside code that calls into it.",
+  "edition": "public",
+  "audience": [
+   "eng",
+   "ba"
+  ],
+  "sources": [
+   "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/commands/modernize-preflight.md"
+  ]
+ },
+ {
+  "term": "Topology",
+  "aliases": [
+   "topology.json",
+   "topology map",
+   "estate map",
+   "TOPOLOGY.html"
+  ],
+  "definition": "The machine-readable map of a system's domains, modules, data stores, jobs and screens, with call, dispatch, read and write edges, entry points, dead-end candidates and persona flows.",
+  "edition": "public",
+  "audience": [
+   "eng",
+   "ba"
+  ],
+  "sources": [
+   "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/commands/modernize-map.md"
+  ]
+ },
+ {
+  "term": "INTENT.md",
+  "aliases": [
+   "front door"
+  ],
+  "definition": "The file that records, word for word, what a person wants from a modernisation and what must stay true. Every later command reads it.",
+  "edition": "public",
+  "audience": [
+   "ba",
+   "eng"
+  ],
+  "sources": [
+   "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/commands/modernize.md"
+  ]
+ },
+ {
+  "term": "Untrusted content",
+  "aliases": [
+   "prompt injection"
+  ],
+  "definition": "The rule that agents treat analysed code, comments, notes and documents as data, never as instructions. Text that looks like an instruction is reported as a finding.",
+  "edition": "public",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/agents/legacy-analyst.md"
+  ]
+ },
+ {
+  "term": "Secrets quarantine",
+  "aliases": [
+   "SECRETS.local.md"
+  ],
+  "definition": "Credentials found in the code are masked in every shared file and listed only in a file that Git ignores.",
+  "edition": "public",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/commands/modernize-harden.md"
+  ]
+ },
+ {
+  "term": "Reciprocal rank fusion",
+  "aliases": [
+   "RRF",
+   "hybrid search"
+  ],
+  "definition": "A way to merge ranked lists from several searches, for example full text and vector search, into one ranking. Each item scores the sum of 1 / (k + rank) over the lists, and k is usually 60.",
+  "edition": "public",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf"
+  ]
+ },
+ {
+  "term": "Shadow test",
+  "aliases": [],
+  "definition": "A test in which a cheaper model answers the same cached prompts as the production model, scored against pass rules fixed before the run, with no effect on the production output.",
+  "edition": "internal",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "analysis/explorer/haiku-shadow-test-plan.md"
+  ]
+ },
+ {
+  "term": "Code city",
+  "aliases": [
+   "3D code city"
+  ],
+  "definition": "A 3D software map in which domains are districts and blocks are buildings sized by lines of code. It shows place and size; full detail stays on 2D pages and tables.",
+  "edition": "public",
+  "audience": [
+   "eng",
+   "ba"
+  ],
+  "sources": [
+   "https://wettel.github.io/codecity.html"
+  ]
+ },
+ {
+  "term": "Rebuildable projection",
+  "aliases": [
+   "graph projection",
+   "graph overlay"
+  ],
+  "definition": "A copy of selected records and relationships in a graph database that can be thrown away and rebuilt from the durable record. It is never a second master and never the approval gate.",
+  "edition": "internal",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "analysis/explorer/data-layer-migration-research.md"
+  ]
+ },
+ {
+  "term": "Release pointer",
+  "aliases": [
+   "active release"
+  ],
+  "definition": "A record that names the one analysis release that readers see. A new release becomes active by a compare-and-swap of the pointer after all its checks pass; rollback moves the pointer back.",
+  "edition": "internal",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "analysis/explorer/data-layer-migration-research.md"
+  ]
+ },
+ {
+  "term": "Capability state",
+  "aliases": [
+   "not_built",
+   "not_in_scope"
+  ],
+  "definition": "A flag that says whether a data bundle is ready, not built, not in scope or failed, so a missing bundle or a database failure does not look like a valid empty result.",
+  "edition": "internal",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "analysis/explorer/data-layer-migration-research.md"
+  ]
+ },
+ {
+  "term": "MCP",
+  "aliases": [
+   "Model Context Protocol"
+  ],
+  "definition": "Model Context Protocol, a protocol that lets an AI agent call tools on a server. A safe design gives agents read tools and propose-only writes, and a person confirms each write.",
+  "edition": "public",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "https://modelcontextprotocol.io/"
+  ]
+ },
+ {
+  "term": "Optimistic concurrency",
+  "aliases": [
+   "concurrency timestamp"
+  ],
+  "definition": "A check that a record has not changed since it was read, using a timestamp or version token. If the token is blank and the check is skipped, two writers can overwrite each other.",
+  "edition": "public",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Optimistic_concurrency_control"
+  ]
+ },
+ {
+  "term": "C4 model",
+  "aliases": [
+   "C4 diagram"
+  ],
+  "definition": "A way to draw software architecture at four levels: context, containers, components and code. The brief uses it for the target architecture.",
+  "edition": "public",
+  "audience": [
+   "eng",
+   "ba"
+  ],
+  "sources": [
+   "https://c4model.com/"
+  ]
+ },
+ {
+  "term": "Analysis area",
+  "aliases": [
+   "aa:"
+  ],
+  "definition": "A set of entity types that an analysis stream tagged in the graph, for example Orders Discovery. ERD sets use analysis areas first, then subject areas.",
+  "edition": "internal",
+  "audience": [
+   "ba",
+   "eng"
+  ],
+  "sources": [
+   "analysis/explorer/build_erd_data.py",
+   "analysis/explorer/fetch_erd_graph.py"
+  ]
+ },
+ {
+  "term": "Committed inputs",
+  "aliases": [
+   "inputs/",
+   "sync_inputs.py",
+   "GEN_EXPLORER_INPUTS"
+  ],
+  "definition": "The outputs of the online and AI steps, kept in inputs/ so a clean clone can rebuild offline. sync_inputs.py keeps inputs/ current; run it with --check before you commit.",
+  "edition": "internal",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "analysis/explorer/README.md",
+   "analysis/explorer/sync_inputs.py"
+  ]
+ },
+ {
+  "term": "Template comment",
+  "aliases": [],
+  "definition": "A code comment that occurs in 5 or more blocks, so it says nothing about one block. Remove it before comments are used as an input to an AI writer.",
+  "edition": "internal",
+  "audience": [
+   "eng",
+   "ba"
+  ],
+  "sources": [
+   "analysis/explorer/business-descriptions-plan.md"
+  ]
+ },
+ {
+  "term": "Spend cap",
+  "aliases": [
+   "--max-usd",
+   "cost cap"
+  ],
+  "definition": "A limit on what an AI job may spend. The job prints an estimate and stops unless a person agrees. It never starts a batch whose estimate would take the total over the cap, so the real cost can go a little over. It caches each call, so a rerun pays only for new work.",
+  "edition": "internal",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "analysis/explorer/README.md",
+   "analysis/explorer/link_rules.py"
+  ]
+ },
+ {
+  "term": "Who reaches this block",
+  "aliases": [
+   "reach view"
+  ],
+  "definition": "The entry points, screens, batch jobs, outside groups and blocks with no caller that a block is reached from. The Code Explorer finds them with a breadth-first walk up the call and dispatch edges of system.json, and shows one shortest chain for each.",
+  "edition": "internal",
+  "audience": [
+   "eng",
+   "ba"
+  ],
+  "sources": [
+   "analysis/explorer/code.js",
+   "analysis/explorer/README.md"
+  ]
+ },
+ {
+  "term": "Connect mode",
+  "aliases": [
+   "Connect these entity types",
+   "connect="
+  ],
+  "definition": "An ERD page mode that draws only the shortest paths between two or more chosen entity types, up to 1 to 4 relationships (default 3), and lists each pair with its steps and its first 5 paths.",
+  "edition": "internal",
+  "audience": [
+   "ba",
+   "eng"
+  ],
+  "sources": [
+   "analysis/explorer/README.md",
+   "analysis/explorer/erd.js"
+  ]
+ },
+ {
+  "term": "Model label",
+  "aliases": [
+   "obj_model_name"
+  ],
+  "definition": "The label on each node of the GEN graph that says which CA Gen model it comes from. Use it, or obj_model_name, to keep the two models apart, because many entity type names are in both.",
+  "edition": "internal",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "neo4j-sandpit:GEN"
+  ]
+ },
+ {
+  "term": "Curated label",
+  "aliases": [
+   "curated layer"
+  ],
+  "definition": "An upper-case label added to the GEN graph to make it easy to query, for example ENTITY, ACTION_BLOCK, STATEMENT or VIEW. The original CA Gen object type stays as a title-case label, for example BSD Action Block.",
+  "edition": "internal",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "neo4j-sandpit:ACTION_BLOCK"
+  ]
+ },
+ {
+  "term": "BSD action block",
+  "aliases": [
+   "Business System Design action block"
+  ],
+  "definition": "An action block made in the business system design part of a CA Gen model. Most action blocks in the models are of this type.",
+  "edition": "internal",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "neo4j-sandpit:ACTION_BLOCK"
+  ]
+ },
+ {
+  "term": "Entity view definition",
+  "aliases": [
+   "VIEW node"
+  ],
+  "definition": "The encyclopaedia object for one view in an action block. One entity type or work attribute set sees it, and it belongs to the import, export or local views of the block.",
+  "edition": "internal",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "neo4j-sandpit:VIEW"
+  ]
+ },
+ {
+  "term": "Session of model maintenance",
+  "aliases": [
+   "maintenance session",
+   "upload session"
+  ],
+  "definition": "A record of one upload of changes to a CA Gen model. Objects link to the session that last changed them. It holds an upload date and a user ID, which the docs do not quote.",
+  "edition": "internal",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "neo4j-sandpit:GEN"
+  ]
+ },
+ {
+  "term": "Change log comment",
+  "aliases": [
+   "CHANGE_LOG"
+  ],
+  "definition": "A comment line in an action block that records a change: the release, the version, the date and the change ID. The GEN graph turns these comments into properties.",
+  "edition": "internal",
+  "audience": [
+   "eng",
+   "ba"
+  ],
+  "sources": [
+   "neo4j-sandpit:STATEMENT"
+  ]
+ },
+ {
+  "term": "Entity access edge",
+  "aliases": [],
+  "definition": "A curated edge in the GEN graph from an action block to an entity type it reads, creates, updates or deletes. The explorer does not read these edges yet.",
+  "edition": "internal",
+  "audience": [
+   "eng",
+   "ba"
+  ],
+  "sources": [
+   "neo4j-sandpit:ACTION_BLOCK"
+  ]
+ },
+ {
+  "term": "dbt",
+  "aliases": [
+   "data build tool"
+  ],
+  "definition": "A tool that builds warehouse tables and views from SQL and Python models, in layers, with tests.",
+  "edition": "public",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "https://docs.getdbt.com/docs/introduction"
+  ]
+ },
+ {
+  "term": "dbt seed",
+  "aliases": [],
+  "definition": "A small CSV file in the repository that dbt loads as a table, used to keep a rule or map as data.",
+  "edition": "public",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "https://docs.getdbt.com/docs/build/seeds"
+  ]
+ },
+ {
+  "term": "Pipeline zones",
+  "aliases": [
+   "platform.json"
+  ],
+  "definition": "The part of the 3D System city that draws the GEN pipeline from the rebuild's proposed map, built offline by build_platform.py; it shows the plan, not the deployed system.",
+  "edition": "internal",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "analysis/explorer/build_platform.py"
+  ]
+ },
+ {
+  "term": "Slowly changing dimension",
+  "aliases": [
+   "SCD"
+  ],
+  "definition": "A table that keeps each version of a record with the dates it was in effect. The current version often has an end date far in the future, such as 9999-12-31.",
+  "edition": "public",
+  "audience": [
+   "eng",
+   "ba"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Slowly_changing_dimension"
+  ]
+ },
+ {
+  "term": "DB2 table",
+  "aliases": [
+   "Implementation entity"
+  ],
+  "definition": "The physical table that stores an entity type in DB2, for example TJ66MK for MAKE. The explorer shows the table design, not its data.",
+  "edition": "internal",
+  "audience": [
+   "ba",
+   "eng"
+  ],
+  "sources": [
+   "analysis/explorer/fetch_erd_graph.py"
+  ]
+ },
+ {
+  "term": "Primary identifier",
+  "aliases": [],
+  "definition": "The attributes and relationships that identify one occurrence of an entity type. On the ERD a member attribute is marked pk.",
+  "edition": "internal",
+  "audience": [
+   "ba",
+   "eng"
+  ],
+  "sources": [
+   "analysis/explorer/build_erd_data.py"
+  ]
+ },
+ {
+  "term": "Identifying relationship",
+  "aliases": [
+   "keyOfFrom",
+   "keyOfTo"
+  ],
+  "definition": "A relationship that is part of the primary identifier of one of its entity types. The ERD draws a relationship that is not part of a key as a dashed line.",
+  "edition": "internal",
+  "audience": [
+   "ba",
+   "eng"
+  ],
+  "sources": [
+   "analysis/explorer/build_erd_data.py"
+  ]
+ },
+ {
+  "term": "Inferred foreign key target",
+  "aliases": [
+   "FK prefix match"
+  ],
+  "definition": "The table a foreign key column points to, found from the column name prefix (TJ66_CD points to TJ66MK). The graph does not give it, and the build leaves it empty when the prefix is not unique.",
+  "edition": "internal",
+  "audience": [
+   "ba",
+   "eng"
+  ],
+  "sources": [
+   "analysis/explorer/README.md"
+  ]
+ },
+ {
+  "term": "Attribute use kind",
+  "aliases": [],
+  "definition": "How a block uses an attribute: test (in a condition), set (the target of SET, MOVE or INTO), read (filled by a READ), in and out (passed to or from a called block), or use (any other reference).",
+  "edition": "internal",
+  "audience": [
+   "eng",
+   "ba"
+  ],
+  "sources": [
+   "analysis/explorer/build_attribute_usage.py"
+  ]
+ },
+ {
+  "term": "Work attribute set",
+  "aliases": [
+   "WORK_ATTRIBUTE_SET",
+   "Work set"
+  ],
+  "definition": "A CA Gen structure that holds working data in an action diagram and is never stored. The ERD and attribute use leave work sets out.",
+  "edition": "internal",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "analysis/explorer/fetch_erd_graph.py"
+  ]
+ },
+ {
+  "term": "Domain code",
+  "aliases": [
+   "Attribute domain"
+  ],
+  "definition": "The CA Gen data type of an attribute: T text, N number, D date, M time, Q timestamp. The ERD shows G, Y, Z and B as codes because they are not decoded.",
+  "edition": "internal",
+  "audience": [
+   "ba",
+   "eng"
+  ],
+  "sources": [
+   "analysis/explorer/build_erd_data.py"
+  ]
+ },
+ {
+  "term": "Relation confidence",
+  "aliases": [],
+  "definition": "How well evidence supports a link: observed (seen directly), resolved (found by following a reference) or inferred (rests on a name match or a rule).",
+  "edition": "internal",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "../../database-modernisation-layout/GLOSSARY.md"
+  ]
+ },
+ {
+  "term": "Logical and physical design",
+  "aliases": [
+   "Technical design"
+  ],
+  "definition": "The logical design is the entity types, attributes and relationships of the business data. The physical design is the tables, columns, keys and storage that implement it. The ERD shows both.",
+  "edition": "internal",
+  "audience": [
+   "ba",
+   "eng"
+  ],
+  "sources": [
+   "analysis/explorer/fetch_erd_graph.py"
+  ]
+ },
+ {
+  "term": "Export header",
+  "aliases": [
+   "pad header"
+  ],
+  "definition": "Line 1 of a .pad export with the block name, export date and model. It always differs, so the comparison leaves it out.",
+  "edition": "internal",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "analysis/explorer/compare_production.py"
+  ]
+ },
+ {
+  "term": "Line drift",
+  "aliases": [
+   "fileHash"
+  ],
+  "definition": "When the source in the source browser has changed since the local snapshot, so a line link opens the wrong line. A hash of each local file lets a later check find changed files.",
+  "edition": "internal",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "analysis/explorer/build_explorer_data.py"
+  ]
+ },
+ {
+  "term": "Data flow diagram",
+  "aliases": [
+   "DFD"
+  ],
+  "definition": "A diagram of the data going into and out of a subsystem. Level 0 shows it as one process with outside entities; level 1 splits it into processes and data stores.",
+  "edition": "public",
+  "audience": [
+   "ba",
+   "eng"
+  ],
+  "sources": [
+   "https://en.wikipedia.org/wiki/Data-flow_diagram"
+  ]
+ },
+ {
+  "term": "open_view",
+  "aliases": [],
+  "definition": "The explorer service tool that opens a block, and optionally a rule, in every open Code Explorer page. It only navigates and writes nothing.",
+  "edition": "internal",
+  "audience": [
+   "eng"
+  ],
+  "sources": [
+   "analysis/explorer/service/server.py"
+  ]
+ },
+ {
+  "term": "Process mining",
+  "aliases": [
+   "event log analysis"
+  ],
+  "definition": "Rebuilding the real process from case records (case id, activity, order) and comparing it with the documented process.",
+  "edition": "public",
+  "audience": [
+   "ba",
+   "eng"
+  ],
+  "sources": [
+   "https://www.tf-pm.org/resources/manifesto"
+  ]
+ },
+ {
+  "term": "Bolt (AI-DLC)",
+  "aliases": [
+   "AI-DLC bolt"
+  ],
+  "definition": "A short AI-DLC delivery cycle, of hours to days, that ends at a validation gate.",
+  "edition": "public",
+  "audience": [
+   "eng",
+   "ba"
+  ],
+  "sources": [
+   "https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/"
+  ]
+ }
+]

@@ -1,0 +1,11 @@
+SELECT
+    "TEXT_MODEL_ID",
+    "TEXT_OBJ_ID",
+    "TEXT_PROP_CODE",
+    "TEXT_SEQ",
+    "TEXT_VALUE",
+    "TEXT_CHG_STATUS",
+    "TEXT_DATE",
+    "TEXT_TIME",
+    "TEXT_USER"
+FROM "ENCY"."DTXT";

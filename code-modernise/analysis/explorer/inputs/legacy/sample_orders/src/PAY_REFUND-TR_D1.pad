@@ -1,0 +1,37 @@
+       +->   PAY_REFUND   12/03/2024  09:25  (SAMPLE DEV1)
+       !       IMPORTS:
+       !         Entity View import order_header (Transient, Optional, Import only)
+       !           id (Number 9, Optional)
+       !           customer_id (Number 9, Optional)
+       !           status (Text 1, Optional)
+       !           order_date (Date, Optional)
+       !           total_amount (Number 9.2, Optional)
+       !           discount_pct (Number 3.1, Optional)
+       !         Entity View import payment (Transient, Optional, Import only)
+       !           id (Number 9, Optional)
+       !           order_id (Number 9, Optional)
+       !           amount (Number 9.2, Optional)
+       !           method (Text 2, Optional)
+       !           paid_ts (Timestamp, Optional)
+       !       EXPORTS:
+       !         Work View export g_error_work (Transient, Export only)
+       !           error_message (Text 110)
+       !       ENTITY ACTIONS:
+       !       LOCALS:
+       !
+       !     PROCEDURE STATEMENTS
+       !
+     1 !  NOTE:
+     1 !  <<REL=01.0,VER=001,CHG=0000,SAMPLE,01012024>>
+     1 !  initial version (synthetic sample)
+     1 !
+     2 !  NOTE:
+     2 !  Refund the full amount that was paid for an order.
+     2 !
+     3 !  READ payment WHERE payment order_id = import order_header id
+     3 !
+     4 !  SET payment amount TO 0 - payment amount
+     4 !
+     5 !  CREATE payment
+     5 !
+       +---

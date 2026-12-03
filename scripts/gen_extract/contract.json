@@ -1,0 +1,92 @@
+{
+  "DOBJ": {
+    "load": {"file": "DOBJ.csv.gz", "per_encyclopedia": true},
+    "columns": [
+      "OBJ_MODEL_ID", "OBJ_ID", "OBJ_TYPE_CODE", "OBJ_ORG_ENCY_ID",
+      "OBJ_ORG_OBJ_ID", "OBJ_PARENT_MDL_OBJ", "OBJ_MAX_ACCESS", "OBJ_DEL_PENDING",
+      "OBJ_CHG_STATUS", "OBJ_ACCESS", "OBJ_CKO_STATUS", "OBJ_TEMP_OBJECT_ID",
+      "OBJ_NAME", "OBJ_NAM_CHG_STATUS", "OBJ_DATE", "OBJ_TIME", "OBJ_USER",
+      "OBJ_CHAR_PROP_1", "OBJ_CHAR_PROP_2", "OBJ_CHAR_PROP_3", "OBJ_CHAR_PROP_4",
+      "OBJ_CHAR_PROP_5", "OBJ_CHAR_PROP_6", "OBJ_CHAR_PROP_7", "OBJ_CHAR_PROP_8",
+      "OBJ_CHAR_PROP_9", "OBJ_CHAR_PROP_10", "OBJ_CHAR_PROP_11", "OBJ_CHAR_PROP_12",
+      "OBJ_CHAR_PROP_13", "OBJ_CHAR_PROP_14", "OBJ_CHAR_PROP_15", "OBJ_CHAR_PROP_16",
+      "OBJ_CHAR_PROP_17", "OBJ_CHAR_PROP_18", "OBJ_CHAR_PROP_19", "OBJ_CHAR_PROP_20",
+      "OBJ_CHAR_PROP_21", "OBJ_CHAR_PROP_22", "OBJ_CHAR_PROP_23", "OBJ_CHAR_PROP_24",
+      "OBJ_CHAR_PROP_25", "OBJ_CHAR_PROP_26", "OBJ_CHAR_PROP_27", "OBJ_CHAR_PROP_28",
+      "OBJ_C1_CHG_STATUS", "OBJ_C2_CHG_STATUS", "OBJ_INT_PROP_1", "OBJ_INT_PROP_2",
+      "OBJ_INT_PROP_3", "OBJ_INT_PROP_4", "OBJ_INT_PROP_5", "OBJ_INT_PROP_6",
+      "OBJ_INT_PROP_7", "OBJ_INT_PROP_8", "OBJ_INT_PROP_9", "OBJ_INT_PROP_10",
+      "OBJ_INT_PROP_11", "OBJ_INT_PROP_12", "OBJ_INT_PROP_13", "OBJ_IN_CHG_STATUS",
+      "OBJ_SINT_PROP_1", "OBJ_SINT_PROP_2", "OBJ_SINT_PROP_3", "OBJ_SINT_PROP_4",
+      "OBJ_SINT_PROP_5", "OBJ_SINT_PROP_6", "OBJ_SINT_PROP_7", "OBJ_SINT_PROP_8",
+      "OBJ_SINT_PROP_9", "OBJ_SINT_PROP_10", "OBJ_SI_CHG_STATUS", "OBJ_PROP_DATE",
+      "OBJ_PROP_TIME", "OBJ_PROP_USER"
+    ]
+  },
+  "DASC": {
+    "load": {"file": "DASC.csv.gz", "per_encyclopedia": true},
+    "columns": [
+      "ASSOC_MODEL_ID", "ASSOC_FROM_OBJ_ID", "ASSOC_TYPE_CODE", "ASSOC_TO_OBJ_ID",
+      "ASSOC_NEXT_OBJ_ID", "ASSOC_SEQ", "ASSOC_DEL_PENDING", "ASSOC_CHG_STATUS",
+      "ASSOC_DATE", "ASSOC_TIME", "ASSOC_USER"
+    ]
+  },
+  "DNAME": {
+    "load": {"file": "DNAME.csv.gz", "per_encyclopedia": true},
+    "columns": [
+      "NAME_MODEL_ID", "NAME_OBJ_ID", "NAME32_CHG_STATUS", "NAME32_PROP_2",
+      "NAME32_PROP_3", "NAME08_CHG_STATUS", "NAME08_PROP_1", "NAME08_PROP_2",
+      "NAME08_PROP_3", "NAME08_PROP_4", "NAME08_PROP_5", "NAME08_PROP_6",
+      "NAME08_PROP_7", "NAME08_PROP_8", "NAME08_PROP_9", "NAME_DATE", "NAME_TIME",
+      "NAME_USER"
+    ]
+  },
+  "DTXT": {
+    "load": {"file": "DTXT.csv.gz", "per_encyclopedia": true},
+    "columns": [
+      "TEXT_MODEL_ID", "TEXT_OBJ_ID", "TEXT_PROP_CODE", "TEXT_SEQ", "TEXT_VALUE",
+      "TEXT_CHG_STATUS", "TEXT_DATE", "TEXT_TIME", "TEXT_USER"
+    ]
+  },
+  "DMDL": {
+    "load": {"file": "DMDL.csv.gz", "per_encyclopedia": false},
+    "columns": [
+      "MODEL_ID", "MODEL_TYPE", "MODEL_NAME", "MODEL_STATUS", "MODEL_RELEASE",
+      "MODEL_OWNER_ID", "MODEL_CR_USER_ID", "MODEL_CR_DATE", "MODEL_CR_TIME",
+      "MODEL_USER_ID", "MODEL_DATE", "MODEL_TIME", "MODEL_PARENT_ENCY",
+      "MODEL_PARENT_MODEL", "MODEL_PARENT_CKO", "MODEL_PARENT_DATE",
+      "MODEL_PARENT_TIME", "MODEL_CODE_PAGE", "MODEL_LANG_CODE"
+    ]
+  },
+  "SOBJ": {
+    "load": {"file": "SOBJ.csv.gz", "per_encyclopedia": false},
+    "columns": [
+      "OT_OBJ_CODE", "OT_MNEMONIC", "OT_OBJ_NAME", "OT_OBJ_PS", "OT_AGG_BND",
+      "OT_SCOPING", "OT_DIV_CODE", "OT_MRPP", "OT_RELEASE"
+    ]
+  },
+  "SASC": {
+    "load": {"file": "SASC.csv.gz", "per_encyclopedia": false},
+    "columns": [
+      "AT_FROM_OBJ_CODE", "AT_ASSOC_CODE", "AT_MNEMONIC", "AT_ASSOC_NAME",
+      "AT_DIRECTION", "AT_ASSOC_REV_CODE", "AT_OPT", "AT_CARD", "AT_ORDER",
+      "AT_AGG_ACT", "AT_MOD_REF", "AT_FROM_DIV", "AT_TO_DIV", "AT_RELEASE"
+    ]
+  },
+  "SPRP": {
+    "load": {"file": "SPRP.csv.gz", "per_encyclopedia": false},
+    "columns": [
+      "PT_OBJ_TYPE_CODE", "PT_PROP_CODE", "PT_MNEMONIC", "PT_PROP_NAME",
+      "PT_FORMAT", "PT_COLUMN", "PT_OPT", "PT_DEF_INT", "PT_DEF_CHAR",
+      "PT_OBJ_DIV", "PT_RELEASE"
+    ]
+  },
+  "DESC_ATTRIBUTE": {
+    "load": null,
+    "columns": ["MODEL_ID", "ENT_NAME", "ATTR_NAME", "ATTR_SEQ", "ATTR_DESC", "OBJECT_ID"]
+  },
+  "DESC_ENTITY": {
+    "load": null,
+    "columns": ["MODEL_ID", "ENT_NAME", "ENT_DESC", "OBJECT_ID"]
+  }
+}

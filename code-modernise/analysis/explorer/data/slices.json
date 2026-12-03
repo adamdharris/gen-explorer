@@ -1,0 +1,46 @@
+{
+ "slices": [
+  {
+   "id": "sample_orders",
+   "title": "Sample order management (SO)",
+   "defaultBlock": "ORD_ADD_ORDER-TR",
+   "nodes": 29,
+   "blocks": 21,
+   "rules": 16,
+   "has": {
+    "system": true,
+    "erd": false,
+    "attributeUsage": false,
+    "rules": true,
+    "legislation": false,
+    "procedureRules": false,
+    "lifecycle": false,
+    "journeys": false,
+    "processMap": false,
+    "procedureSteps": false,
+    "decisions": true,
+    "decisionTables": false,
+    "policy": false,
+    "businessRules": false,
+    "tests": false,
+    "city": true,
+    "knowledge": false,
+    "lifecycleZone": false,
+    "landscape": false,
+    "kbase": false,
+    "legislationLinks": false,
+    "production": false,
+    "designer": false,
+    "business": false,
+    "graphCheck": false,
+    "phases": false,
+    "evidence": false,
+    "rulesLinked": {
+     "kbase": 0,
+     "legislation": 0,
+     "of": 16
+    }
+   }
+  }
+ ]
+}

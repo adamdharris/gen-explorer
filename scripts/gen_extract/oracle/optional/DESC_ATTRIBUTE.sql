@@ -1,0 +1,8 @@
+SELECT
+    "MODEL_ID",
+    "ENT_NAME",
+    "ATTR_NAME",
+    "ATTR_SEQ",
+    "ATTR_DESC",
+    "OBJECT_ID"
+FROM "ENCY"."DESC_ATTRIBUTE";

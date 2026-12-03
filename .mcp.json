@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ca-gen-explorer": {
+      "type": "http",
+      "url": "http://localhost:8781/mcp-app/mcp"
+    }
+  }
+}

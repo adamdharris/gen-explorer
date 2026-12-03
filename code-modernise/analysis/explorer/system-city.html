@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CA Gen System city: the GEN code city and the systems around it, 3D spike (prototype)</title>
+<link rel="stylesheet" href="explorer.css">
+<style>
+  /* Spike only. Move these rules to explorer.css if the System city stays. */
+  #stage canvas { display: block; }
+  .city-label { font-size: 11px; color: var(--text-secondary); background: var(--surface-1); border: 1px solid var(--border);
+    border-radius: 4px; padding: 0 5px; white-space: nowrap; pointer-events: none; }
+  .city-label.bridge { font-weight: 600; color: var(--text-primary); }
+  .city-zone { display: flex; flex-direction: column; align-items: center; pointer-events: none; white-space: nowrap; }
+  .city-zone b { font-size: 14px; color: var(--text-primary); }
+  .city-zone span { font-size: 11px; color: var(--text-muted); }
+  .city-label.sel { color: var(--text-primary); font-weight: 600; border-color: var(--series-1); }
+  /* The card of a person in a journey (system-city.js personTag): above the head, with a pointer down to the person. */
+  .city-label.persona { position: relative; margin-bottom: 7px; padding: 2px 7px; font-weight: 600; color: var(--text-primary);
+    border: 1px solid var(--border); border-left: 4px solid var(--who); border-radius: 6px; box-shadow: 0 1px 4px rgb(0 0 0 / .18); }
+  .city-label.persona::after { content: ""; position: absolute; left: 50%; bottom: -7px; transform: translateX(-50%);
+    border: 6px solid transparent; border-bottom: 0; border-top-color: var(--who); }
+  .city-label.persona.lead { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 4px 9px; font-size: 12px; }
+  .city-label.persona.lead span { font-weight: 400; font-size: 11px; color: var(--text-secondary); }   /* what the lead does */
+  .swatch { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: -1px; }
+  .city-help { position: absolute; left: 10px; bottom: 8px; font-size: 11px; color: var(--text-muted); pointer-events: none; }
+  .city-bar nav.trail { flex: 0 1 auto; min-width: 0; padding: 0; border-bottom: 0; background: none; }
+  .vp-key .legend { flex-direction: column; align-items: flex-start; gap: 3px; margin: 0 0 8px; }
+  .vp-row .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  aside.panel dd code { word-break: break-all; }
+  .city-msg { padding: 24px; max-width: 560px; }
+  ol.steps { padding-left: 18px; } ol.steps li { margin: 4px 0; }
+</style>
+<script src="vendor/d3.v7.9.0.min.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three-0.187.0/three.module.js",
+  "three/addons/": "./vendor/three-0.187.0/addons/"
+} }
+</script>
+</head>
+<body class="viz-root">
+<nav class="snav"></nav>
+<div class="content">
+<header class="top">
+  <h1>System city (3D spike)</h1>
+  <input type="search" id="search" list="node-list" placeholder="Find a block, screen or entity" aria-label="Find a node">
+  <datalist id="node-list"></datalist>
+  <span class="spacer"></span>
+</header>
+<!-- One toolbar row: the Filters button (system-city.js adds it), the breadcrumb, the open flow, and the actions.
+     The view panel gets the selects in #city-controls; system-city.js moves them in. -->
+<div class="toolbar city-bar" id="bar" role="toolbar" aria-label="System city">
+  <nav class="trail" id="trail" aria-label="Breadcrumb"></nav>
+  <span id="flow-chip"></span>
+  <span class="spacer"></span>
+  <button type="button" class="tb-btn" id="back-out">Back out</button>
+  <button type="button" class="tb-btn" id="fit" title="Frame the whole view again">Fit</button>
+  <span id="help-slot"></span>
+  <span id="more-slot"></span>
+</div>
+<div id="city-controls" hidden>
+  <select id="colour-by" aria-label="Colour by">
+    <option value="kind">Kind</option>
+    <option value="runtime">Runtime (client layer or the legacy system)</option>
+    <option value="rules">Business rules</option>
+    <option value="p0">P0 rules</option>
+    <option value="decisions">Decisions (IF and CASE branches)</option>
+    <option value="phase">Strangler phase</option>
+    <option value="dead">Dead-end candidates</option>
+  </select>
+  <select id="height-by" aria-label="Height by">
+    <option value="loc">Lines of code</option>
+    <option value="decisions">Decisions</option>
+    <option value="rules">Business rules</option>
+  </select>
+</div>
+<main class="view-work">
+  <div class="stage" id="stage"></div>
+  <aside class="panel" id="panel"></aside>
+</main>
+<footer class="ai-note" id="ai-note"></footer>
+</div>
+<script type="module" src="system-city.js"></script>
+</body>
+</html>

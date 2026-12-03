@@ -1,0 +1,34 @@
+       +->   INV_RELEASE_STOCK   12/03/2024  09:25  (SAMPLE DEV1)
+       !       IMPORTS:
+       !         Entity View import stock_level (Transient, Optional, Import only)
+       !           product_id (Number 9, Optional)
+       !           quantity_on_hand (Number 7, Optional)
+       !           reorder_level (Number 7, Optional)
+       !         Entity View import order_line (Transient, Optional, Import only)
+       !           id (Number 9, Optional)
+       !           order_id (Number 9, Optional)
+       !           product_id (Number 9, Optional)
+       !           quantity (Number 5, Optional)
+       !           line_amount (Number 9.2, Optional)
+       !       EXPORTS:
+       !         Work View export g_error_work (Transient, Export only)
+       !           error_message (Text 110)
+       !       ENTITY ACTIONS:
+       !       LOCALS:
+       !
+       !     PROCEDURE STATEMENTS
+       !
+     1 !  NOTE:
+     1 !  <<REL=01.0,VER=001,CHG=0000,SAMPLE,01012024>>
+     1 !  initial version (synthetic sample)
+     1 !
+     2 !  NOTE:
+     2 !  Put the quantity of an order line back into stock.
+     2 !
+     3 !  READ stock_level WHERE stock_level product_id = import product id
+     3 !
+     4 !  SET stock_level quantity_on_hand TO stock_level quantity_on_hand + import order_line quantity
+     4 !
+     5 !  UPDATE stock_level
+     5 !
+       +---

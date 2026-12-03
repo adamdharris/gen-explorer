@@ -1,0 +1,6 @@
+three 0.187.0 (build/three.module.js, build/three.core.js, examples/jsm/controls/OrbitControls.js, examples/jsm/renderers/CSS2DRenderer.js)
+Source: https://registry.npmjs.org/three/-/three-0.187.0.tgz
+Licence: MIT (../three.LICENSE.txt)
+
+The package has no minified ES module build. The pages load these files through an import map. No npm build.
+Downloaded 2 Nov 2026 for city-spike.html.

@@ -1,0 +1,8 @@
+{
+  "note": "PLACEHOLDER roles for localhost use and tests. These are not real people or an agreed policy. On a shared host, the real roles come from the sign-in groups (research note section 7.2 and Phase 5). A person with no role here can open an item, but cannot decide a step.",
+  "people": {
+    "Stock SME": ["SME"],
+    "Credit SME": ["SME"],
+    "Business analyst": []
+  }
+}

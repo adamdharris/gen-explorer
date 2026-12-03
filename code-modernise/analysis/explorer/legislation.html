@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CA Gen legislation coverage (prototype)</title>
+<link rel="stylesheet" href="explorer.css">
+<link rel="stylesheet" href="legislation.css">
+<script src="vendor/d3.v7.9.0.min.js"></script>
+</head>
+<body class="viz-root">
+<nav class="snav"></nav>
+<div class="content">
+<header class="top">
+  <h1>Legislation</h1>
+  <input type="search" id="find" placeholder="Find a rule, a clause or a word" aria-label="Find">
+  <span class="spacer"></span>
+</header>
+<div class="filters">
+  <label>Show
+    <select id="view" aria-label="Which list to show">
+      <option value="gaps">Legislation rules with no code rule (possible gaps)</option>
+      <option value="covered">Legislation rules with a code rule</option>
+      <option value="nobasis">Code rules with no legal basis</option>
+      <option value="conflicts">Possible conflicts</option>
+      <option value="basis">Code rules with a legal basis</option>
+      <option value="all">All legislation rules</option>
+    </select>
+  </label>
+  <label>Instrument <select id="instrument" aria-label="Instrument"></select></label>
+  <label>Priority
+    <select id="priority" aria-label="Priority"><option value="">All</option><option>P0</option><option>P1</option><option>P2</option></select>
+  </label>
+  <span class="spacer"></span>
+  <span id="count" class="muted"></span>
+</div>
+<main class="leg-main" id="main"></main>
+<footer class="ai-note" id="ai-note"></footer>
+</div>
+<script type="module" src="legislation.js"></script>
+</body>
+</html>

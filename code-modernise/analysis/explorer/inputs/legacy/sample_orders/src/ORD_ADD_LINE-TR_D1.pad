@@ -1,0 +1,48 @@
+       +->   ORD_ADD_LINE   12/03/2024  09:25  (SAMPLE DEV1)
+       !       IMPORTS:
+       !         Entity View import order_header (Transient, Optional, Import only)
+       !           id (Number 9, Optional)
+       !           customer_id (Number 9, Optional)
+       !           status (Text 1, Optional)
+       !           order_date (Date, Optional)
+       !           total_amount (Number 9.2, Optional)
+       !           discount_pct (Number 3.1, Optional)
+       !         Entity View import product (Transient, Optional, Import only)
+       !           id (Number 9, Optional)
+       !           sku (Text 12, Optional)
+       !           description (Text 60, Optional)
+       !           unit_price (Number 9.2, Optional)
+       !         Entity View import order_line (Transient, Optional, Import only)
+       !           id (Number 9, Optional)
+       !           order_id (Number 9, Optional)
+       !           product_id (Number 9, Optional)
+       !           quantity (Number 5, Optional)
+       !           line_amount (Number 9.2, Optional)
+       !       EXPORTS:
+       !         Work View export g_error_work (Transient, Export only)
+       !           error_message (Text 110)
+       !       ENTITY ACTIONS:
+       !       LOCALS:
+       !
+       !     PROCEDURE STATEMENTS
+       !
+     1 !  NOTE:
+     1 !  <<REL=01.0,VER=001,CHG=0000,SAMPLE,01012024>>
+     1 !  initial version (synthetic sample)
+     1 !
+     2 !  NOTE:
+     2 !  Price one line from the product and add it to the order.
+     2 !
+     3 !  READ product WHERE product id = import order_line product_id
+     3 !
+     4 !  +->IF import order_line quantity <= 0
+     5 !  !  EXIT STATE IS ord002e_quantity_invalid
+     5 !
+     6<------ESCAPE
+     6 !  +--
+     6 !
+     7 !  SET order_line line_amount TO product unit_price * import order_line quantity
+     7 !
+     8 !  CREATE order_line
+     8 !
+       +---

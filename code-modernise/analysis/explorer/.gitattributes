@@ -1,0 +1,3 @@
+# Keep the CA Gen source bytes as they are: build_explorer_data.py reads the .pad files as bytes.
+*.pad -text
+*.vsdx binary

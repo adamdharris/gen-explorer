@@ -1,0 +1,18 @@
+{
+ "system": "sample_orders",
+ "version": 1,
+ "reviews": {
+  "RULE-001": {
+   "verdict": "discuss",
+   "at": "2024-01-02T00:00:00Z",
+   "title": "A customer who is suspended cannot be used on an order",
+   "note": "Synthetic sample entry. Needs a subject matter expert."
+  },
+  "RULE-002": {
+   "verdict": "discuss",
+   "at": "2024-01-02T00:00:00Z",
+   "title": "Credit limit cannot be negative",
+   "note": "Synthetic sample entry. Needs a subject matter expert."
+  }
+ }
+}

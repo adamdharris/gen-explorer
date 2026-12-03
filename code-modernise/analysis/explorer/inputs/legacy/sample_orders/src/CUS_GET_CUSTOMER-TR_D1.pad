@@ -1,0 +1,33 @@
+       +->   CUS_GET_CUSTOMER   12/03/2024  09:25  (SAMPLE DEV1)
+       !       IMPORTS:
+       !         Entity View import customer (Transient, Optional, Import only)
+       !           id (Number 9, Optional)
+       !           name (Text 40, Optional)
+       !           credit_limit (Number 9.2, Optional)
+       !           status (Text 1, Optional)
+       !       EXPORTS:
+       !         Work View export g_error_work (Transient, Export only)
+       !           error_message (Text 110)
+       !       ENTITY ACTIONS:
+       !       LOCALS:
+       !
+       !     PROCEDURE STATEMENTS
+       !
+     1 !  NOTE:
+     1 !  <<REL=01.0,VER=001,CHG=0000,SAMPLE,01012024>>
+     1 !  initial version (synthetic sample)
+     1 !
+     2 !  NOTE:
+     2 !  Read one customer by id and return the credit limit.
+     2 !
+     3 !  READ customer WHERE customer id = import customer id
+     3 !
+     4 !  +->IF customer status = "S"
+     5 !  !  EXIT STATE IS cus001e_customer_suspended
+     5 !
+     6<------ESCAPE
+     6 !  +--
+     6 !
+     7 !  EXIT STATE IS gb000p_all_ok
+     7 !
+       +---

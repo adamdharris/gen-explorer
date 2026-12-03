@@ -1,0 +1,13 @@
+SELECT
+    "PT_OBJ_TYPE_CODE",
+    "PT_PROP_CODE",
+    "PT_MNEMONIC",
+    "PT_PROP_NAME",
+    "PT_FORMAT",
+    "PT_COLUMN",
+    "PT_OPT",
+    "PT_DEF_INT",
+    "PT_DEF_CHAR",
+    "PT_OBJ_DIV",
+    "PT_RELEASE"
+FROM "ENCY"."SPRP";

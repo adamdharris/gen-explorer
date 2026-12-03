@@ -1,0 +1,28 @@
+       +->   SHP_UPD_STATUS   12/03/2024  09:25  (SAMPLE DEV1)
+       !       IMPORTS:
+       !         Entity View import shipment (Transient, Optional, Import only)
+       !           id (Number 9, Optional)
+       !           order_id (Number 9, Optional)
+       !           carrier (Text 10, Optional)
+       !           status (Text 1, Optional)
+       !           shipped_date (Date, Optional)
+       !       EXPORTS:
+       !         Work View export g_error_work (Transient, Export only)
+       !           error_message (Text 110)
+       !       ENTITY ACTIONS:
+       !       LOCALS:
+       !
+       !     PROCEDURE STATEMENTS
+       !
+     1 !  NOTE:
+     1 !  <<REL=01.0,VER=001,CHG=0000,SAMPLE,01012024>>
+     1 !  initial version (synthetic sample)
+     1 !
+     2 !  NOTE:
+     2 !  Change the status of a shipment.
+     2 !
+     3 !  READ shipment WHERE shipment id = import shipment id
+     3 !
+     4 !  UPDATE shipment
+     4 !
+       +---

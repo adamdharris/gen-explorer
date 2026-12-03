@@ -1,0 +1,19 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "gen-explorer",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8778", "--bind", "127.0.0.1", "--directory", "code-modernise/analysis/explorer"],
+      "port": 8778,
+      "autoPort": false
+    },
+    {
+      "name": "explorer-service",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-I", "code-modernise/analysis/explorer/service/server.py", "--port", "8796"],
+      "port": 8796,
+      "autoPort": false
+    }
+  ]
+}

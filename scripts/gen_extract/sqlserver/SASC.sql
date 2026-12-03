@@ -1,0 +1,16 @@
+SELECT
+    [AT_FROM_OBJ_CODE],
+    [AT_ASSOC_CODE],
+    [AT_MNEMONIC],
+    [AT_ASSOC_NAME],
+    [AT_DIRECTION],
+    [AT_ASSOC_REV_CODE],
+    [AT_OPT],
+    [AT_CARD],
+    [AT_ORDER],
+    [AT_AGG_ACT],
+    [AT_MOD_REF],
+    [AT_FROM_DIV],
+    [AT_TO_DIV],
+    [AT_RELEASE]
+FROM [REPLACE_WITH_VERIFIED_SCHEMA].[SASC];

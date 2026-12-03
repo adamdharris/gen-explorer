@@ -1,0 +1,181 @@
+{
+ "model": "synthetic",
+ "promptVersion": 1,
+ "lenses": {
+  "order": "Order lens",
+  "stock": "Stock lens",
+  "money": "Money lens"
+ },
+ "stages": {
+  "s1": {
+   "state": "complete",
+   "stage": "s1",
+   "title": "The system accepts a new order",
+   "journey": "j1",
+   "journeyName": "Place an order",
+   "sources": [
+    {
+     "sid": "S1",
+     "kind": "policy",
+     "title": "Synthetic order policy",
+     "url": null,
+     "ref": "policy 1"
+    }
+   ],
+   "decisions": [
+    {
+     "id": "DEC-s1-1",
+     "name": "Is the order within the credit limit?",
+     "question": "Does the net total fit the credit limit?",
+     "decider": "System",
+     "outcomes": [
+      "Accept",
+      "Refuse"
+     ],
+     "inputs": [
+      "order total",
+      "credit limit"
+     ],
+     "rules": [
+      "RULE-008"
+     ],
+     "evidence": [
+      {
+       "source": "S1",
+       "quote": "An order may not exceed the credit limit of the customer.",
+       "holds": true
+      }
+     ],
+     "lenses": [
+      "money"
+     ],
+     "origin": [
+      "code"
+     ],
+     "noBusinessSource": false,
+     "note": "",
+     "agreement": 3,
+     "referee": "keep"
+    },
+    {
+     "id": "DEC-s1-2",
+     "name": "Is there enough stock for the line?",
+     "question": "Does stock on hand cover the quantity?",
+     "decider": "System",
+     "outcomes": [
+      "Reserve",
+      "Refuse"
+     ],
+     "inputs": [
+      "quantity on hand",
+      "line quantity"
+     ],
+     "rules": [
+      "RULE-003"
+     ],
+     "evidence": [],
+     "lenses": [
+      "stock"
+     ],
+     "origin": [
+      "code"
+     ],
+     "noBusinessSource": true,
+     "note": "Only the code supports this decision.",
+     "agreement": 2,
+     "referee": "keep"
+    },
+    {
+     "id": "DEC-s1-3",
+     "name": "Does the order earn a discount?",
+     "question": "Is the line total at least 1000?",
+     "decider": "System",
+     "outcomes": [
+      "5 percent",
+      "None"
+     ],
+     "inputs": [
+      "line total"
+     ],
+     "rules": [
+      "RULE-006"
+     ],
+     "evidence": [
+      {
+       "source": "S1",
+       "quote": "Orders of 1000 or more earn 5 percent.",
+       "holds": true
+      }
+     ],
+     "lenses": [
+      "order",
+      "money"
+     ],
+     "origin": [
+      "code",
+      "policy"
+     ],
+     "noBusinessSource": false,
+     "note": "",
+     "agreement": 3,
+     "referee": "keep"
+    }
+   ],
+   "actions": [
+    {
+     "id": "ACT-s1-1",
+     "action": "Refuse the order",
+     "actor": "System",
+     "limits": "",
+     "decision": "Is the order within the credit limit?",
+     "rules": [
+      "RULE-008"
+     ],
+     "evidence": [
+      {
+       "source": "S1",
+       "quote": "An order may not exceed the credit limit of the customer.",
+       "holds": true
+      }
+     ],
+     "lenses": [
+      "money"
+     ],
+     "origin": [
+      "code"
+     ],
+     "noBusinessSource": false,
+     "note": "",
+     "agreement": 3,
+     "referee": "keep"
+    }
+   ],
+   "candidates": [
+    {
+     "cid": "c1",
+     "kind": "decision",
+     "name": "Is the customer name present?",
+     "question": "Is the name blank?",
+     "decider": "System",
+     "outcomes": [],
+     "inputs": [],
+     "rules": [],
+     "evidence": [],
+     "lenses": [
+      "order"
+     ],
+     "origin": [
+      "code"
+     ],
+     "noBusinessSource": true,
+     "note": "",
+     "round": 1,
+     "referee": {
+      "verdict": "reject",
+      "reason": "A field check, not a decision."
+     }
+    }
+   ]
+  }
+ }
+}

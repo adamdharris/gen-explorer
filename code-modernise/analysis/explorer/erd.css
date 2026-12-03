@@ -1,0 +1,85 @@
+/* ERD page (erd.html). The shared rules are in explorer.css. */
+.erd-list { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; padding: 4px 16px; background: var(--surface-1); border-bottom: 1px solid var(--border); font-size: 12px; color: var(--text-secondary); }
+.erd-list .chip { display: inline-flex; align-items: center; gap: 4px; }
+.erd-list .chip button { font: inherit; border: 0; background: none; color: var(--text-muted); cursor: pointer; padding: 0 2px; }
+.erd-list .chip button:hover { color: var(--text-primary); }
+.erd-list input[type=search] { width: 220px; }
+
+.erd .box rect.body { fill: var(--surface-1); stroke: var(--axis); stroke-width: 1; }
+.erd .box rect.head { fill: var(--surface-2); }
+.erd .box.out rect.body { stroke-dasharray: 4 3; }
+.erd .box.focus rect.body { stroke: var(--series-1); stroke-width: 2; }
+.erd .box.sel rect.body { stroke: var(--text-primary); stroke-width: 2; }
+.erd .box.dim { opacity: 0.35; }
+.erd .box { cursor: pointer; }
+/* Keyboard focus on a box (erd.js: roving tabindex). A ring outside the box, not only a colour change. */
+.erd .box:focus { outline: none; }
+.erd .box rect.ring { fill: none; stroke: none; }
+.erd .box:focus-visible rect.ring { stroke: var(--focus); stroke-width: 3; vector-effect: non-scaling-stroke; }
+@media (forced-colors: active) { .erd .box:focus-visible rect.ring { stroke: Highlight; } }
+.erd-view-note[hidden] { display: none; }
+.erd .box text { font-size: 11px; fill: var(--text-primary); }
+.erd .box text.name { font-weight: 600; font-size: 12px; }
+.erd .box text.table, .erd .box text.type, .erd .box text.key { fill: var(--text-secondary); font-family: ui-monospace, Consolas, monospace; font-size: 10.5px; }
+.erd .box text.key { font-weight: 600; }
+.erd .box text.more { fill: var(--text-muted); font-style: italic; }
+.erd .box line.sep { stroke: var(--grid); }
+.erd .rel path.line { fill: none; stroke: var(--text-secondary); stroke-width: 1.2; }
+.erd .rel.soft path.line { stroke-dasharray: 5 4; }
+.erd .rel path.mark { fill: none; stroke: var(--text-secondary); stroke-width: 1.2; }
+.erd .rel circle.mark { fill: var(--surface-1); stroke: var(--text-secondary); stroke-width: 1.2; }
+.erd .rel path.hit { fill: none; stroke: transparent; stroke-width: 10; cursor: help; }
+/* .on: a line of the selected entity type. .hi: the line under the pointer; only .hi shows a hidden name. */
+.erd .rel.hi path.line, .erd .rel.hi path.mark, .erd .rel.hi circle.mark,
+.erd .rel.on path.line, .erd .rel.on path.mark, .erd .rel.on circle.mark { stroke: var(--series-1); stroke-width: 2; }
+.erd .rel.dim { opacity: 0.25; }
+.erd .rel text.label { font-size: 10px; fill: var(--text-secondary); }
+.erd .rel rect.label-bg { fill: var(--surface-1); }
+.erd .rel .label-g.hidden { display: none; }
+.erd .rel.hi .label-g.hidden { display: inline; }
+.erd text.provenance { font-size: 11px; fill: var(--text-muted); }
+.erd text.title { font-size: 14px; font-weight: 600; fill: var(--text-primary); }
+.erd.zoom-tiny .box text, .erd.zoom-tiny .rel text { display: none; }
+
+aside.panel table.grid td, aside.panel table.grid th { padding: 2px 6px; font-size: 12px; vertical-align: top; }
+aside.panel table.grid th { cursor: default; }
+aside.panel table.grid td.desc { color: var(--text-secondary); min-width: 160px; }
+aside.panel table.grid td.mono, aside.panel .mono { font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; }
+/* The selected-entity panel grows with the window, so that the diagram keeps about 600 px at 1366 px. */
+aside.panel.wide { width: clamp(380px, 32vw, 560px); max-width: 45vw; }
+.erd-legend svg { vertical-align: middle; }
+/* The Key on the canvas (common.js keyOverlay): two groups, the line marks and the subject-area colours. */
+.key-card .erd-legend > span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.key-card .erd-legend .sw { margin: 0; }
+.key-card .legend-title { color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; }
+#zoom-slot { white-space: nowrap; }
+.vp-row #mode { width: 100%; }
+aside.panel table.attrs tr.has-desc td { border-bottom: 0; padding-bottom: 0; }
+aside.panel table.attrs tr.desc-row td { padding-top: 0; font-size: 11.5px; }
+aside.panel table.attrs tr.desc-row td:first-child { box-shadow: none; }
+.erd-btn { font: inherit; border: 1px solid var(--axis); border-radius: 6px; background: var(--surface-1); color: var(--text-primary); padding: 3px 10px; cursor: pointer; }
+.erd-btn:hover { background: var(--surface-2); }
+.erd-btn.primary { background: var(--series-1); border-color: var(--series-1); color: #fff; font-weight: 600; }
+.erd-btn.primary:disabled { opacity: 0.5; cursor: default; }
+.erd-picker { background: var(--surface-1); border-bottom: 1px solid var(--border); padding: 6px 16px 8px; display: flex; flex-direction: column; gap: 6px; max-height: 46vh; }
+.erd-picker[hidden] { display: none; }
+.erd-picker-head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.erd-picker-head label { color: var(--text-secondary); display: inline-flex; gap: 4px; align-items: center; }
+.erd-picker-body { overflow: auto; min-height: 0; border: 1px solid var(--grid); border-radius: 4px; }
+.erd-picker-body table.grid td, .erd-picker-body table.grid th { padding: 2px 8px; font-size: 12px; vertical-align: top; }
+.erd-picker-body table.grid th { cursor: default; }
+.erd-picker-body tr { cursor: pointer; }
+.erd-picker-body tr.on td { background: var(--highlight); }
+.erd-picker-body td.mono { font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; }
+.erd .box rect.head { stroke: none; }
+/* Narrow screens: the header wraps, the source note hides, and the details panel goes under the diagram. */
+header.top { flex-wrap: wrap; row-gap: 6px; }
+header.top input[type=search] { min-width: 180px; flex: 1 1 220px; max-width: 320px; }
+@media (max-width: 1100px) { header.top .note { display: none; } }
+@media (max-width: 900px) {
+  html, body.viz-root { height: auto; }
+  body.viz-root { grid-template-rows: auto; }
+  main { flex-direction: column; flex: none; }
+  main .stage { flex: none; height: 62vh; }
+  aside.panel, aside.panel.wide { width: auto; max-width: none; border-left: 0; border-top: 1px solid var(--border); flex: none; overflow: visible; }
+}

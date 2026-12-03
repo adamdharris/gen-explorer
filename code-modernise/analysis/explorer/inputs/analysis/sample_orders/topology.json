@@ -1,0 +1,531 @@
+{
+ "system": "sample_orders (synthetic sample)",
+ "root": {
+  "id": "sys",
+  "name": "sample_orders",
+  "kind": "system",
+  "children": [
+   {
+    "id": "dom:orders",
+    "name": "Orders",
+    "kind": "domain",
+    "children": [
+     {
+      "id": "ORD01_MAINTAIN_ORDER_SCR-TR",
+      "name": "ORD01_MAINTAIN_ORDER_SCR",
+      "kind": "screen",
+      "language": "ca-gen",
+      "loc": 66,
+      "file": "src/ORD01_MAINTAIN_ORDER_SCR-TR_D1.pad"
+     },
+     {
+      "id": "ORD02_LIST_ORDERS_SCR-TR",
+      "name": "ORD02_LIST_ORDERS_SCR",
+      "kind": "screen",
+      "language": "ca-gen",
+      "loc": 39,
+      "file": "src/ORD02_LIST_ORDERS_SCR-TR_D1.pad"
+     },
+     {
+      "id": "ORD_ADD_LINE-TR",
+      "name": "ORD_ADD_LINE",
+      "kind": "module",
+      "language": "ca-gen",
+      "loc": 48,
+      "file": "src/ORD_ADD_LINE-TR_D1.pad"
+     },
+     {
+      "id": "ORD_ADD_ORDER-TR",
+      "name": "ORD_ADD_ORDER",
+      "kind": "module",
+      "language": "ca-gen",
+      "loc": 68,
+      "file": "src/ORD_ADD_ORDER-TR_D1.pad"
+     },
+     {
+      "id": "ORD_CALC_TOTAL-TR",
+      "name": "ORD_CALC_TOTAL",
+      "kind": "module",
+      "language": "ca-gen",
+      "loc": 50,
+      "file": "src/ORD_CALC_TOTAL-TR_D1.pad"
+     },
+     {
+      "id": "ORD_CANCEL_ORDER-TR",
+      "name": "ORD_CANCEL_ORDER",
+      "kind": "module",
+      "language": "ca-gen",
+      "loc": 63,
+      "file": "src/ORD_CANCEL_ORDER-TR_D1.pad"
+     },
+     {
+      "id": "ORD_EXPIRE_UNPAID_JOB-TR",
+      "name": "ORD_EXPIRE_UNPAID_JOB",
+      "kind": "job",
+      "language": "ca-gen",
+      "loc": 32,
+      "file": "src/ORD_EXPIRE_UNPAID_JOB-TR_D1.pad"
+     },
+     {
+      "id": "ORD_UPD_ORDER-TR",
+      "name": "ORD_UPD_ORDER",
+      "kind": "module",
+      "language": "ca-gen",
+      "loc": 48,
+      "file": "src/ORD_UPD_ORDER-TR_D1.pad"
+     },
+     {
+      "id": "ORD_VAL_CREDIT-TR",
+      "name": "ORD_VAL_CREDIT",
+      "kind": "module",
+      "language": "ca-gen",
+      "loc": 36,
+      "file": "src/ORD_VAL_CREDIT-TR_D1.pad"
+     }
+    ]
+   },
+   {
+    "id": "dom:inventory",
+    "name": "Inventory",
+    "kind": "domain",
+    "children": [
+     {
+      "id": "INV_GET_STOCK-TR",
+      "name": "INV_GET_STOCK",
+      "kind": "module",
+      "language": "ca-gen",
+      "loc": 29,
+      "file": "src/INV_GET_STOCK-TR_D1.pad"
+     },
+     {
+      "id": "INV_RELEASE_STOCK-TR",
+      "name": "INV_RELEASE_STOCK",
+      "kind": "module",
+      "language": "ca-gen",
+      "loc": 34,
+      "file": "src/INV_RELEASE_STOCK-TR_D1.pad"
+     },
+     {
+      "id": "INV_RESERVE_STOCK-TR",
+      "name": "INV_RESERVE_STOCK",
+      "kind": "module",
+      "language": "ca-gen",
+      "loc": 52,
+      "file": "src/INV_RESERVE_STOCK-TR_D1.pad"
+     }
+    ]
+   },
+   {
+    "id": "dom:payments",
+    "name": "Payments",
+    "kind": "domain",
+    "children": [
+     {
+      "id": "PAY01_TAKE_PAYMENT_SCR-TR",
+      "name": "PAY01_TAKE_PAYMENT_SCR",
+      "kind": "screen",
+      "language": "ca-gen",
+      "loc": 30,
+      "file": "src/PAY01_TAKE_PAYMENT_SCR-TR_D1.pad"
+     },
+     {
+      "id": "PAY_REFUND-TR",
+      "name": "PAY_REFUND",
+      "kind": "module",
+      "language": "ca-gen",
+      "loc": 37,
+      "file": "src/PAY_REFUND-TR_D1.pad"
+     },
+     {
+      "id": "PAY_TAKE_PAYMENT-TR",
+      "name": "PAY_TAKE_PAYMENT",
+      "kind": "module",
+      "language": "ca-gen",
+      "loc": 57,
+      "file": "src/PAY_TAKE_PAYMENT-TR_D1.pad"
+     }
+    ]
+   },
+   {
+    "id": "dom:shipping",
+    "name": "Shipping",
+    "kind": "domain",
+    "children": [
+     {
+      "id": "SHP01_SHIP_ORDER_SCR-TR",
+      "name": "SHP01_SHIP_ORDER_SCR",
+      "kind": "screen",
+      "language": "ca-gen",
+      "loc": 30,
+      "file": "src/SHP01_SHIP_ORDER_SCR-TR_D1.pad"
+     },
+     {
+      "id": "SHP_CREATE_SHIPMENT-TR",
+      "name": "SHP_CREATE_SHIPMENT",
+      "kind": "module",
+      "language": "ca-gen",
+      "loc": 51,
+      "file": "src/SHP_CREATE_SHIPMENT-TR_D1.pad"
+     },
+     {
+      "id": "SHP_UPD_STATUS-TR",
+      "name": "SHP_UPD_STATUS",
+      "kind": "module",
+      "language": "ca-gen",
+      "loc": 28,
+      "file": "src/SHP_UPD_STATUS-TR_D1.pad"
+     }
+    ]
+   },
+   {
+    "id": "dom:customers",
+    "name": "Customers",
+    "kind": "domain",
+    "children": [
+     {
+      "id": "CUS01_MAINTAIN_CUSTOMER_SCR-TR",
+      "name": "CUS01_MAINTAIN_CUSTOMER_SCR",
+      "kind": "screen",
+      "language": "ca-gen",
+      "loc": 29,
+      "file": "src/CUS01_MAINTAIN_CUSTOMER_SCR-TR_D1.pad"
+     },
+     {
+      "id": "CUS_GET_CUSTOMER-TR",
+      "name": "CUS_GET_CUSTOMER",
+      "kind": "module",
+      "language": "ca-gen",
+      "loc": 33,
+      "file": "src/CUS_GET_CUSTOMER-TR_D1.pad"
+     },
+     {
+      "id": "CUS_UPD_CREDIT-TR",
+      "name": "CUS_UPD_CREDIT",
+      "kind": "module",
+      "language": "ca-gen",
+      "loc": 31,
+      "file": "src/CUS_UPD_CREDIT-TR_D1.pad"
+     }
+    ]
+   },
+   {
+    "id": "dom:external",
+    "name": "Outside the slice",
+    "kind": "domain",
+    "children": [
+     {
+      "id": "ext:ERP",
+      "name": "ERP* blocks outside the slice",
+      "kind": "module",
+      "language": "ca-gen",
+      "loc": 1
+     }
+    ]
+   },
+   {
+    "id": "dom:data",
+    "name": "Data stores (entity types)",
+    "kind": "domain",
+    "children": [
+     {
+      "id": "ds:customer",
+      "name": "customer",
+      "kind": "datastore"
+     },
+     {
+      "id": "ds:order_header",
+      "name": "order_header",
+      "kind": "datastore"
+     },
+     {
+      "id": "ds:order_line",
+      "name": "order_line",
+      "kind": "datastore"
+     },
+     {
+      "id": "ds:payment",
+      "name": "payment",
+      "kind": "datastore"
+     },
+     {
+      "id": "ds:product",
+      "name": "product",
+      "kind": "datastore"
+     },
+     {
+      "id": "ds:shipment",
+      "name": "shipment",
+      "kind": "datastore"
+     },
+     {
+      "id": "ds:stock_level",
+      "name": "stock_level",
+      "kind": "datastore"
+     }
+    ]
+   }
+  ]
+ },
+ "edges": [
+  {
+   "source": "CUS01_MAINTAIN_CUSTOMER_SCR-TR",
+   "target": "CUS_UPD_CREDIT-TR",
+   "kind": "call"
+  },
+  {
+   "source": "CUS_GET_CUSTOMER-TR",
+   "target": "ds:customer",
+   "kind": "read"
+  },
+  {
+   "source": "CUS_UPD_CREDIT-TR",
+   "target": "ds:customer",
+   "kind": "write"
+  },
+  {
+   "source": "INV_GET_STOCK-TR",
+   "target": "ds:stock_level",
+   "kind": "read"
+  },
+  {
+   "source": "INV_RELEASE_STOCK-TR",
+   "target": "ds:stock_level",
+   "kind": "read"
+  },
+  {
+   "source": "INV_RELEASE_STOCK-TR",
+   "target": "ds:stock_level",
+   "kind": "write"
+  },
+  {
+   "source": "INV_RESERVE_STOCK-TR",
+   "target": "ds:stock_level",
+   "kind": "read"
+  },
+  {
+   "source": "INV_RESERVE_STOCK-TR",
+   "target": "ds:stock_level",
+   "kind": "write"
+  },
+  {
+   "source": "INV_RESERVE_STOCK-TR",
+   "target": "ext:ERP",
+   "kind": "call"
+  },
+  {
+   "source": "ORD01_MAINTAIN_ORDER_SCR-TR",
+   "target": "ORD_ADD_ORDER-TR",
+   "kind": "call"
+  },
+  {
+   "source": "ORD01_MAINTAIN_ORDER_SCR-TR",
+   "target": "ORD_UPD_ORDER-TR",
+   "kind": "call"
+  },
+  {
+   "source": "ORD01_MAINTAIN_ORDER_SCR-TR",
+   "target": "ORD_CANCEL_ORDER-TR",
+   "kind": "call"
+  },
+  {
+   "source": "ORD02_LIST_ORDERS_SCR-TR",
+   "target": "ds:order_header",
+   "kind": "read"
+  },
+  {
+   "source": "ORD02_LIST_ORDERS_SCR-TR",
+   "target": "CUS_GET_CUSTOMER-TR",
+   "kind": "call"
+  },
+  {
+   "source": "ORD_ADD_LINE-TR",
+   "target": "ds:product",
+   "kind": "read"
+  },
+  {
+   "source": "ORD_ADD_LINE-TR",
+   "target": "ds:order_line",
+   "kind": "write"
+  },
+  {
+   "source": "ORD_ADD_ORDER-TR",
+   "target": "CUS_GET_CUSTOMER-TR",
+   "kind": "call"
+  },
+  {
+   "source": "ORD_ADD_ORDER-TR",
+   "target": "ds:order_header",
+   "kind": "write"
+  },
+  {
+   "source": "ORD_ADD_ORDER-TR",
+   "target": "ORD_ADD_LINE-TR",
+   "kind": "call"
+  },
+  {
+   "source": "ORD_ADD_ORDER-TR",
+   "target": "INV_RESERVE_STOCK-TR",
+   "kind": "call"
+  },
+  {
+   "source": "ORD_ADD_ORDER-TR",
+   "target": "ORD_CALC_TOTAL-TR",
+   "kind": "call"
+  },
+  {
+   "source": "ORD_ADD_ORDER-TR",
+   "target": "ORD_VAL_CREDIT-TR",
+   "kind": "call"
+  },
+  {
+   "source": "ORD_ADD_ORDER-TR",
+   "target": "ext:ERP",
+   "kind": "call"
+  },
+  {
+   "source": "ORD_CALC_TOTAL-TR",
+   "target": "ds:order_line",
+   "kind": "read"
+  },
+  {
+   "source": "ORD_CALC_TOTAL-TR",
+   "target": "ds:order_header",
+   "kind": "write"
+  },
+  {
+   "source": "ORD_CANCEL_ORDER-TR",
+   "target": "ds:order_header",
+   "kind": "read"
+  },
+  {
+   "source": "ORD_CANCEL_ORDER-TR",
+   "target": "ds:order_line",
+   "kind": "read"
+  },
+  {
+   "source": "ORD_CANCEL_ORDER-TR",
+   "target": "INV_RELEASE_STOCK-TR",
+   "kind": "call"
+  },
+  {
+   "source": "ORD_CANCEL_ORDER-TR",
+   "target": "PAY_REFUND-TR",
+   "kind": "call"
+  },
+  {
+   "source": "ORD_CANCEL_ORDER-TR",
+   "target": "ds:order_header",
+   "kind": "write"
+  },
+  {
+   "source": "ORD_EXPIRE_UNPAID_JOB-TR",
+   "target": "ds:order_header",
+   "kind": "read"
+  },
+  {
+   "source": "ORD_EXPIRE_UNPAID_JOB-TR",
+   "target": "ORD_CANCEL_ORDER-TR",
+   "kind": "call"
+  },
+  {
+   "source": "ORD_UPD_ORDER-TR",
+   "target": "ds:order_header",
+   "kind": "read"
+  },
+  {
+   "source": "ORD_UPD_ORDER-TR",
+   "target": "ORD_ADD_LINE-TR",
+   "kind": "call"
+  },
+  {
+   "source": "ORD_UPD_ORDER-TR",
+   "target": "ORD_CALC_TOTAL-TR",
+   "kind": "call"
+  },
+  {
+   "source": "PAY01_TAKE_PAYMENT_SCR-TR",
+   "target": "PAY_TAKE_PAYMENT-TR",
+   "kind": "call"
+  },
+  {
+   "source": "PAY_REFUND-TR",
+   "target": "ds:payment",
+   "kind": "read"
+  },
+  {
+   "source": "PAY_REFUND-TR",
+   "target": "ds:payment",
+   "kind": "write"
+  },
+  {
+   "source": "PAY_TAKE_PAYMENT-TR",
+   "target": "ds:order_header",
+   "kind": "read"
+  },
+  {
+   "source": "PAY_TAKE_PAYMENT-TR",
+   "target": "ds:payment",
+   "kind": "write"
+  },
+  {
+   "source": "PAY_TAKE_PAYMENT-TR",
+   "target": "ds:order_header",
+   "kind": "write"
+  },
+  {
+   "source": "PAY_TAKE_PAYMENT-TR",
+   "target": "ext:ERP",
+   "kind": "call"
+  },
+  {
+   "source": "SHP01_SHIP_ORDER_SCR-TR",
+   "target": "SHP_CREATE_SHIPMENT-TR",
+   "kind": "call"
+  },
+  {
+   "source": "SHP_CREATE_SHIPMENT-TR",
+   "target": "ds:order_header",
+   "kind": "read"
+  },
+  {
+   "source": "SHP_CREATE_SHIPMENT-TR",
+   "target": "ds:shipment",
+   "kind": "write"
+  },
+  {
+   "source": "SHP_CREATE_SHIPMENT-TR",
+   "target": "ds:order_header",
+   "kind": "write"
+  },
+  {
+   "source": "SHP_CREATE_SHIPMENT-TR",
+   "target": "SHP_UPD_STATUS-TR",
+   "kind": "call"
+  },
+  {
+   "source": "SHP_UPD_STATUS-TR",
+   "target": "ds:shipment",
+   "kind": "read"
+  },
+  {
+   "source": "SHP_UPD_STATUS-TR",
+   "target": "ds:shipment",
+   "kind": "write"
+  }
+ ],
+ "entryPoints": [
+  "CUS01_MAINTAIN_CUSTOMER_SCR-TR",
+  "ORD01_MAINTAIN_ORDER_SCR-TR",
+  "ORD02_LIST_ORDERS_SCR-TR",
+  "ORD_EXPIRE_UNPAID_JOB-TR",
+  "PAY01_TAKE_PAYMENT_SCR-TR",
+  "SHP01_SHIP_ORDER_SCR-TR"
+ ],
+ "deadEnds": [
+  "INV_GET_STOCK-TR"
+ ],
+ "observations": [
+  "Synthetic sample: every block, entity and rule is invented."
+ ],
+ "flows": []
+}

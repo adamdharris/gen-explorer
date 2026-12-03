@@ -1,0 +1,230 @@
+{
+ "generated": "2026-12-04T08:39:36+10:00",
+ "source": "chain.py over the has map (data/slices.json) and data/<slice>/",
+ "states": {
+  "source": "",
+  "ai": "AI, not SME-checked",
+  "prototype": "prototype tests, fictional data",
+  "aggregate": "aggregate counts only",
+  "draft": "draft",
+  "sme-group": "SME group confirmed, not approved",
+  "approved": "approved"
+ },
+ "layers": [
+  {
+   "id": "legislationLink",
+   "label": "Legislation",
+   "holds": "Links from code rule cards to provisions, with a quote",
+   "parts": [
+    "legislationLinks"
+   ],
+   "gate": "none",
+   "ceiling": "ai"
+  },
+  {
+   "id": "legislativeRule",
+   "label": "Legislative rule",
+   "holds": "Legislation rule cards (`LRULE-`)",
+   "parts": [
+    "legislation"
+   ],
+   "gate": "none",
+   "ceiling": "ai"
+  },
+  {
+   "id": "decisionRequirement",
+   "label": "Decision requirement",
+   "holds": "Decision records of a journey stage, on the Decision review page",
+   "parts": [
+    "decisions"
+   ],
+   "gate": "an SME group",
+   "ceiling": "sme-group"
+  },
+  {
+   "id": "decisionTable",
+   "label": "Decision table",
+   "holds": "Tables drafted from decisions that an SME group confirmed",
+   "parts": [
+    "decisionTables"
+   ],
+   "gate": "an approver",
+   "ceiling": "approved"
+  },
+  {
+   "id": "policy",
+   "label": "Policy statement",
+   "holds": "Positions that people wrote in the policy register",
+   "parts": [
+    "policy"
+   ],
+   "gate": "the policy owner",
+   "ceiling": "approved"
+  },
+  {
+   "id": "businessRule",
+   "label": "Business rule",
+   "holds": "Code rules that an SME group confirmed. Not approved rules",
+   "parts": [
+    "businessRules"
+   ],
+   "gate": "an SME group",
+   "ceiling": "sme-group"
+  },
+  {
+   "id": "procedure",
+   "label": "Procedure",
+   "holds": "Procedure rule cards (`PRULE-`) from an officer procedure",
+   "parts": [
+    "procedureRules"
+   ],
+   "gate": "none",
+   "ceiling": "ai"
+  },
+  {
+   "id": "guidance",
+   "label": "Operational guidance",
+   "holds": "Links from code rule cards to knowledge base answers",
+   "parts": [
+    "kbase"
+   ],
+   "gate": "none",
+   "ceiling": "ai"
+  },
+  {
+   "id": "systemRule",
+   "label": "System rule",
+   "holds": "Code rule cards (`RULE-`)",
+   "parts": [
+    "rules"
+   ],
+   "gate": "none",
+   "ceiling": "ai"
+  },
+  {
+   "id": "code",
+   "label": "Code",
+   "holds": "The blocks, and the comparison with production",
+   "parts": [
+    "system",
+    "production"
+   ],
+   "gate": "none",
+   "ceiling": "source"
+  },
+  {
+   "id": "tests",
+   "label": "Test cases",
+   "holds": "Tests of the reimagined prototype that name a code rule card (`build_tests.py`)",
+   "parts": [
+    "tests"
+   ],
+   "gate": "tests of the real system",
+   "ceiling": "prototype"
+  },
+  {
+   "id": "evidence",
+   "label": "Operational evidence",
+   "holds": "Counts of real cases by stage, never a case row (`fetch_operations.py`)",
+   "parts": [
+    "evidence"
+   ],
+   "gate": "the data owner",
+   "ceiling": "aggregate"
+  }
+ ],
+ "slices": {
+  "sample_orders": {
+   "legislationLink": {
+    "state": null,
+    "breakdown": {},
+    "detail": "",
+    "text": "No",
+    "signed": []
+   },
+   "legislativeRule": {
+    "state": null,
+    "breakdown": {},
+    "detail": "",
+    "text": "No",
+    "signed": []
+   },
+   "decisionRequirement": {
+    "state": "ai",
+    "breakdown": {
+     "ai": 3
+    },
+    "detail": "stage `s1` only, 3 decisions",
+    "text": "Yes: stage `s1` only, 3 decisions (3 AI, not SME-checked; 0 SME group confirmed, not approved)",
+    "signed": []
+   },
+   "decisionTable": {
+    "state": null,
+    "breakdown": {},
+    "detail": "",
+    "text": "No (0 decisions confirmed by an SME group)",
+    "signed": []
+   },
+   "policy": {
+    "state": null,
+    "breakdown": {},
+    "detail": "",
+    "text": "No (2 questions for the policy owner)",
+    "signed": []
+   },
+   "businessRule": {
+    "state": null,
+    "breakdown": {},
+    "detail": "",
+    "text": "No",
+    "signed": []
+   },
+   "procedure": {
+    "state": null,
+    "breakdown": {},
+    "detail": "",
+    "text": "No",
+    "signed": []
+   },
+   "guidance": {
+    "state": null,
+    "breakdown": {},
+    "detail": "",
+    "text": "No",
+    "signed": []
+   },
+   "systemRule": {
+    "state": "ai",
+    "breakdown": {
+     "ai": 16
+    },
+    "detail": "16 cards",
+    "text": "Yes: 16 cards (AI, not SME-checked)",
+    "signed": []
+   },
+   "code": {
+    "state": "source",
+    "breakdown": {
+     "source": 1
+    },
+    "detail": "blocks only, no production comparison",
+    "text": "Yes: blocks only, no production comparison",
+    "signed": []
+   },
+   "tests": {
+    "state": null,
+    "breakdown": {},
+    "detail": "",
+    "text": "No",
+    "signed": []
+   },
+   "evidence": {
+    "state": null,
+    "breakdown": {},
+    "detail": "",
+    "text": "No (no operations map yet; the data owner approves the queries first)",
+    "signed": []
+   }
+  }
+ }
+}

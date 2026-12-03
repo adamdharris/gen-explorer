@@ -1,0 +1,31 @@
+/* Code Explorer only (code.html). Shared styles are in explorer.css. */
+
+/* The source toggle has a visible label. Closed, the pane is a narrow strip with the label on its side. */
+.source-head { flex-wrap: wrap; align-items: center; row-gap: 4px; }
+.pane-toggle { gap: 6px; padding: 2px 8px 2px 4px; border-color: var(--border); font: inherit; color: var(--text-primary); }
+.pane-toggle-text { white-space: nowrap; }
+.code-layout.no-source { grid-template-columns: minmax(0, 1fr) 34px; }
+.code-layout.no-source .source-head { padding: 6px 3px; }
+.code-layout.no-source .pane-toggle { flex-direction: column; padding: 6px 2px; }
+.code-layout.no-source .pane-toggle-text { writing-mode: vertical-rl; }
+
+/* The text density choice (local storage key explorer.codeDensity). */
+header.top .density { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-secondary); }
+
+/* Comfortable density: larger supporting text, more space between source lines and shorter text lines. */
+body.code-comfortable .source { font-size: 14px; line-height: 1.75; }
+body.code-comfortable .source .ln .no { width: 60px; }
+body.code-comfortable .code-left .body { font-size: 14.5px; line-height: 1.6; }
+body.code-comfortable .code-left .body .card { padding: 12px 16px; }
+body.code-comfortable .code-left .body .card h4 { font-size: 15px; }
+body.code-comfortable .code-left .body p, body.code-comfortable .code-left .body li,
+body.code-comfortable .code-left .body blockquote { max-width: 80ch; }
+body.code-comfortable .summary { font-size: 14px; line-height: 1.55; }
+body.code-comfortable .summary p { max-width: 80ch; }
+body.code-comfortable .source-head, body.code-comfortable .code-left .filters { font-size: 13px; }
+
+/* Rule review: the read-only label beside the verdict and the supported next step. */
+.card .chip.read-only { margin-left: 4px; border-style: dashed; }
+.card .review-handoff { margin: 6px 0 2px; padding: 4px 8px; border-left: 3px solid var(--link); background: var(--surface-1); border-radius: 0 4px 4px 0; }
+.card .review-handoff p { margin: 4px 0; }
+.card .review-handoff code { overflow-wrap: anywhere; }

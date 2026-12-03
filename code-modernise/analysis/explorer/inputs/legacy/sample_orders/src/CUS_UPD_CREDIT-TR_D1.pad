@@ -1,0 +1,31 @@
+       +->   CUS_UPD_CREDIT   12/03/2024  09:25  (SAMPLE DEV1)
+       !       IMPORTS:
+       !         Entity View import customer (Transient, Optional, Import only)
+       !           id (Number 9, Optional)
+       !           name (Text 40, Optional)
+       !           credit_limit (Number 9.2, Optional)
+       !           status (Text 1, Optional)
+       !       EXPORTS:
+       !         Work View export g_error_work (Transient, Export only)
+       !           error_message (Text 110)
+       !       ENTITY ACTIONS:
+       !       LOCALS:
+       !
+       !     PROCEDURE STATEMENTS
+       !
+     1 !  NOTE:
+     1 !  <<REL=01.0,VER=001,CHG=0000,SAMPLE,01012024>>
+     1 !  initial version (synthetic sample)
+     1 !
+     2 !  NOTE:
+     2 !  Change the credit limit of a customer.
+     2 !
+     3 !  +->IF import customer credit_limit < 0
+     4 !  !  EXIT STATE IS cus002e_credit_negative
+     4 !
+     5<------ESCAPE
+     5 !  +--
+     5 !
+     6 !  UPDATE customer
+     6 !
+       +---

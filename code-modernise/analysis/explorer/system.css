@@ -1,0 +1,50 @@
+/* System Explorer only (index.html). Shared styles are in explorer.css. */
+
+/* Search feedback: shown after a committed search that does not open one node. */
+.search-status { margin: 0; font-size: 12px; color: var(--text-secondary); max-width: 560px; }
+.search-status:empty { display: none; }
+.search-status button.link { word-break: normal; }
+
+/* Table: sort buttons in the headers, a select button in the first cell, column choice. */
+table.sys-table th { cursor: default; white-space: nowrap; }
+table.sys-table th button.sort {
+  font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; white-space: nowrap;
+}
+table.sys-table th button.sort:hover { color: var(--text-primary); text-decoration: underline; }
+table.sys-table th[aria-sort] { color: var(--text-primary); }
+table.sys-table tbody tr { cursor: pointer; }
+table.sys-table [hidden] { display: none; }
+table.sys-table button.row-pick { word-break: normal; overflow-wrap: anywhere; font-weight: 500; }
+table.sys-table button.row-pick .code-name { color: var(--link); }
+/* The first column stays at the left edge while the table scrolls sideways (explorer.css makes it sticky). */
+table.sys-table td.id-cell { white-space: normal; min-width: 160px; max-width: 260px; }
+table.sys-table tr.sel td { background: var(--highlight); }
+table.sys-table tr.sel td:first-child { background: linear-gradient(var(--highlight), var(--highlight)), var(--surface-1); box-shadow: inset 3px 0 0 var(--link), 1px 0 0 var(--grid); }
+table.sys-table tr.sel button.row-pick { font-weight: 700; }
+.col-pop { left: 0; right: auto; padding: 6px 0; max-height: 60vh; overflow: auto; }
+.col-pop .col-opt { display: flex; align-items: center; gap: 8px; padding: 3px 12px; color: var(--text-primary); white-space: nowrap; cursor: pointer; }
+.col-pop .col-opt:hover { background: var(--surface-2); }
+.col-pop .col-opt:has(input:disabled) { color: var(--text-muted); cursor: default; }
+.col-pop .col-actions { border-top: 1px solid var(--border); margin-top: 4px; padding-top: 4px; }
+.scroll-hint:empty { display: none; }
+
+/* Structure list view: the keyboard alternative to the circles. */
+.struct-list { padding: 8px 16px 16px; max-width: 900px; }
+.struct-list .sl-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 4px 0 10px; }
+.struct-list .sl-filter { width: 260px; }
+.struct-list details.sl-group { border-bottom: 1px solid var(--grid); padding: 4px 0; }
+.struct-list details.sl-group[hidden] { display: none; }
+.struct-list details.sl-group > summary { cursor: pointer; padding: 3px 0; }
+.struct-list .sl-domain { margin: 2px 0 4px 16px; font-size: 12px; }
+.struct-list ul.links { padding-left: 16px; }
+.struct-list ul.links li[hidden] { display: none; }
+.struct-list button.link { word-break: normal; }
+/* The selected block: bold, a marker and an outline, so it does not depend on colour. */
+.struct-list button.link[aria-current="true"] { font-weight: 700; text-decoration: underline; }
+.struct-list button.link[aria-current="true"]::before { content: "▸ "; }
+
+/* About 1366 px: a narrower details panel leaves the diagram or table at least 600 px. */
+@media (max-width: 1500px) {
+  aside.panel { width: 320px; overflow-wrap: anywhere; }
+  input[type=search]#search { width: 240px; }
+}

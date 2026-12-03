@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CA Gen rules (prototype)</title>
+<link rel="stylesheet" href="explorer.css">
+<link rel="stylesheet" href="legislation.css">
+<link rel="stylesheet" href="rules.css">
+<script src="vendor/d3.v7.9.0.min.js"></script>
+</head>
+<body class="viz-root">
+<nav class="snav"></nav>
+<div class="content">
+<header class="top">
+  <h1>Rules</h1>
+  <input type="search" id="find" placeholder="Find a rule by ID, name or text" aria-label="Find a rule">
+  <span class="spacer"></span>
+</header>
+<div class="filters">
+  <span class="rules-types" role="group" aria-label="Type of rule" id="types"></span>
+  <label>Category <select id="category" aria-label="Category"></select></label>
+  <label>Priority
+    <select id="priority" aria-label="Priority"><option value="">All</option><option>P0</option><option>P1</option><option>P2</option></select>
+  </label>
+  <label>Links
+    <select id="linked" aria-label="Links">
+      <option value="">All</option>
+      <option value="basis">With a legal basis or a code rule</option>
+      <option value="procedure">With a procedure step</option>
+      <option value="conflicts">With a possible conflict</option>
+      <option value="none">With no link to the other type</option>
+    </select>
+  </label>
+  <span class="spacer"></span>
+  <span id="count" class="muted"></span>
+</div>
+<main class="rules-layout">
+  <div class="leg-main" id="main"></div>
+  <aside class="panel rules-inspect" id="inspect" hidden aria-label="Rule inspection panel"></aside>
+</main>
+<footer class="ai-note" id="ai-note"></footer>
+</div>
+<script type="module" src="rules.js"></script>
+</body>
+</html>

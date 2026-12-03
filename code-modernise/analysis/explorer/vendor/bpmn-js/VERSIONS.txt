@@ -1,0 +1,9 @@
+bpmn-js 18.31.1 (bpmn-navigated-viewer.production.min.js, diagram-js.css, bpmn-js.css)
+Source: https://registry.npmjs.org/bpmn-js/-/bpmn-js-18.31.1.tgz, dist/
+Licence: bpmn.io License (bpmn-js.LICENSE.txt). Keep the bpmn.io watermark visible.
+
+diagram-js-minimap 5.6.0 (diagram-minimap.umd.prod.js, diagram-js-minimap.css)
+Source: https://registry.npmjs.org/diagram-js-minimap/-/diagram-js-minimap-5.6.0.tgz, dist/ and assets/
+Licence: MIT (diagram-js-minimap.LICENSE.txt)
+
+Downloaded 30 Oct 2026 for bpmn-spike.html. No npm build.

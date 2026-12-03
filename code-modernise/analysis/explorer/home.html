@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CA Gen explorer: docs and learning (prototype)</title>
+<link rel="stylesheet" href="explorer.css">
+<link rel="stylesheet" href="home.css">
+<script src="vendor/d3.v7.9.0.min.js"></script>
+</head>
+<body class="viz-root docs-root" data-edition="internal">
+<nav class="snav"></nav>
+<div class="content">
+<header class="top docs-top">
+  <h1><a href="#/" class="docs-home-link">Docs and learning</a></h1>
+  <button type="button" class="tb-btn" id="btn-contents" aria-controls="contents" aria-expanded="false">Contents</button>
+  <nav class="docs-tabs" aria-label="Docs views">
+    <a href="#/" data-route="home">Home</a><a href="#/glossary" data-route="glossary">Glossary</a><a href="#/map" data-route="map">Map</a>
+  </nav>
+  <span class="spacer"></span>
+  <div class="docs-search">
+    <input type="search" id="q" placeholder="Search pages and terms" aria-label="Search the docs (press / to focus)" autocomplete="off"
+      role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" spellcheck="false">
+    <kbd aria-hidden="true">/</kbd>
+    <ul id="results" class="docs-results" role="listbox" aria-label="Search results" hidden></ul>
+  </div>
+</header>
+<nav class="trail" id="trail" aria-label="Breadcrumb"></nav>
+<div class="docs-wrap" id="wrap">
+  <div id="stage" class="docs-stage" aria-hidden="true"></div>
+  <div id="veil" class="docs-veil" aria-hidden="true"></div>
+  <div id="labels" class="docs-labels" aria-hidden="true"></div>
+  <div id="ring" class="docs-ring" aria-hidden="true"><i></i></div>
+  <div id="boot" class="docs-boot" aria-hidden="true" hidden><div><b>Docs and learning</b><i>Drawing the map…</i></div></div>
+  <main id="main" class="docs-main" tabindex="-1"></main>
+  <aside id="info" class="docs-info" aria-label="Selected item" aria-live="polite" aria-hidden="true" inert></aside>
+  <aside id="reader" class="docs-reader-panel" aria-label="Reader" aria-hidden="true" inert>
+    <div class="docs-rbar">
+      <button type="button" class="tb-btn" id="r-back" title="Back to the map (Esc)">Back to the map</button>
+      <div class="docs-rcrumb" id="r-crumb"></div>
+      <button type="button" class="docs-x" id="r-close" title="Close (Esc)" aria-label="Close the reader">×</button>
+    </div>
+    <div class="docs-rscroll" id="r-scroll"></div>
+  </aside>
+  <aside id="contents" class="docs-contents" aria-label="Contents" aria-hidden="true" inert></aside>
+  <div class="docs-dock" id="dock" hidden>
+    <div class="docs-layers" id="layers" role="group" aria-label="Show or hide layers of the map"></div>
+    <div class="docs-ctl">
+      <button type="button" class="tb-btn" id="btn-spin" title="Pause the rotation">Pause</button>
+      <button type="button" class="tb-btn" id="btn-whole" title="Show the whole map">Whole map</button>
+    </div>
+  </div>
+</div>
+<footer class="ai-note" id="ai-note"></footer>
+</div>
+<script type="module" src="home.js"></script>
+</body>
+</html>

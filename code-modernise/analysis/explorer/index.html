@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CA Gen System Explorer (prototype)</title>
+<link rel="stylesheet" href="explorer.css">
+<link rel="stylesheet" href="system.css">
+<script src="vendor/d3.v7.9.0.min.js"></script>
+</head>
+<body class="viz-root">
+<nav class="snav"></nav>
+<div class="content">
+<header class="top">
+  <h1>System Explorer</h1>
+  <input type="search" id="search" list="node-list" placeholder="Find a block, screen or entity" aria-label="Find a block, screen or entity type" aria-describedby="search-status">
+  <datalist id="node-list"></datalist>
+  <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+  <span class="spacer"></span>
+</header>
+<nav class="trail" id="trail" aria-label="Breadcrumb"></nav>
+<div class="filters" id="bar">
+  <label id="colour-by-wrap">Colour by
+    <select id="colour-by">
+      <option value="kind">Kind</option>
+      <option value="rules">Business rules</option>
+      <option value="p0">P0 rules</option>
+      <option value="sme">Rules with an SME question</option>
+      <option value="decisions">Decisions (IF and CASE branches)</option>
+      <option value="loc">Lines of code</option>
+      <option value="phase">Strangler phase</option>
+    </select>
+  </label>
+  <label id="label-by-wrap">Names
+    <select id="label-by"><option value="code">Code names</option><option value="business">Business names</option></select>
+  </label>
+  <label id="flow-wrap">Flow
+    <select id="flow"><option value="">None</option></select>
+  </label>
+  <span id="view-filters"></span>
+  <span class="spacer"></span>
+  <span id="legend"></span>
+</div>
+<main class="view-work">
+  <div class="stage" id="stage"></div>
+  <aside class="panel" id="panel"></aside>
+</main>
+<footer class="ai-note" id="ai-note"></footer>
+</div>
+<script type="module" src="system.js"></script>
+</body>
+</html>

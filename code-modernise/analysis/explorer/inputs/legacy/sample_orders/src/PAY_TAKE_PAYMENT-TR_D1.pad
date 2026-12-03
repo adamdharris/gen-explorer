@@ -1,0 +1,57 @@
+       +->   PAY_TAKE_PAYMENT   12/03/2024  09:25  (SAMPLE DEV1)
+       !       IMPORTS:
+       !         Entity View import order_header (Transient, Optional, Import only)
+       !           id (Number 9, Optional)
+       !           customer_id (Number 9, Optional)
+       !           status (Text 1, Optional)
+       !           order_date (Date, Optional)
+       !           total_amount (Number 9.2, Optional)
+       !           discount_pct (Number 3.1, Optional)
+       !         Entity View import payment (Transient, Optional, Import only)
+       !           id (Number 9, Optional)
+       !           order_id (Number 9, Optional)
+       !           amount (Number 9.2, Optional)
+       !           method (Text 2, Optional)
+       !           paid_ts (Timestamp, Optional)
+       !       EXPORTS:
+       !         Work View export g_error_work (Transient, Export only)
+       !           error_message (Text 110)
+       !       ENTITY ACTIONS:
+       !       LOCALS:
+       !
+       !     PROCEDURE STATEMENTS
+       !
+     1 !  NOTE:
+     1 !  <<REL=01.0,VER=001,CHG=0000,SAMPLE,01012024>>
+     1 !  initial version (synthetic sample)
+     1 !
+     2 !  NOTE:
+     2 !  Take a payment that must equal the order total.
+     2 !
+     3 !  READ order_header WHERE order_header id = import payment order_id
+     3 !
+     4 !  +->IF order_header status = "C"
+     5 !  !  EXIT STATE IS pay001e_order_cancelled
+     5 !
+     6<------ESCAPE
+     6 !  +--
+     6 !
+     7 !  +->IF import payment amount <> order_header total_amount
+     8 !  !  EXIT STATE IS pay002e_amount_mismatch
+     8 !
+     9<------ESCAPE
+     9 !  +--
+     9 !
+    10 !  SET payment paid_ts TO current timestamp
+    10 !
+    11 !  CREATE payment
+    11 !
+    12 !  SET order_header status TO "P"
+    12 !
+    13 !  UPDATE order_header
+    13 !
+    14 !  USE erp_post_ledger
+    14 !     WHICH IMPORTS: Entity View import order_header TO Entity View import order_header
+    14 !     WHICH EXPORTS: <none> FROM Work View export g_error_work
+    14 !
+       +---

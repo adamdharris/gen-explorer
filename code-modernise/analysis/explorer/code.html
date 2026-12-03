@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CA Gen Code Explorer (prototype)</title>
+<link rel="stylesheet" href="explorer.css">
+<link rel="stylesheet" href="code.css">
+<script src="vendor/d3.v7.9.0.min.js"></script>
+</head>
+<body class="viz-root">
+<nav class="snav"></nav>
+<div class="content">
+<header class="top">
+  <h1>Code Explorer</h1>
+  <input type="search" id="pick" list="block-list" placeholder="Open another block by name" aria-label="Open a block">
+  <datalist id="block-list"></datalist>
+  <span class="spacer"></span>
+  <span class="density" id="density"></span>
+  <span class="note" id="file"></span>
+</header>
+<nav class="trail" id="trail" aria-label="Breadcrumb"></nav>
+<div class="summary" id="summary"></div>
+<div class="code-layout">
+  <section class="code-left">
+    <div class="filters">
+      <span id="tab-filters"></span>
+      <span class="spacer"></span>
+      <span id="legend"></span>
+    </div>
+    <div class="body" id="body"></div>
+  </section>
+  <section class="code-right">
+    <div class="source-head" id="source-head"><button type="button" class="pane-toggle" id="source-toggle" aria-controls="source" aria-expanded="true"></button></div>
+    <div class="source" id="source" tabindex="0" aria-label="Action diagram source"></div>
+  </section>
+</div>
+<footer class="ai-note" id="ai-note"></footer>
+</div>
+<script type="module" src="code.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+       +->   SHP_CREATE_SHIPMENT   12/03/2024  09:25  (SAMPLE DEV1)
+       !       IMPORTS:
+       !         Entity View import order_header (Transient, Optional, Import only)
+       !           id (Number 9, Optional)
+       !           customer_id (Number 9, Optional)
+       !           status (Text 1, Optional)
+       !           order_date (Date, Optional)
+       !           total_amount (Number 9.2, Optional)
+       !           discount_pct (Number 3.1, Optional)
+       !         Entity View import shipment (Transient, Optional, Import only)
+       !           id (Number 9, Optional)
+       !           order_id (Number 9, Optional)
+       !           carrier (Text 10, Optional)
+       !           status (Text 1, Optional)
+       !           shipped_date (Date, Optional)
+       !       EXPORTS:
+       !         Work View export g_error_work (Transient, Export only)
+       !           error_message (Text 110)
+       !       ENTITY ACTIONS:
+       !       LOCALS:
+       !
+       !     PROCEDURE STATEMENTS
+       !
+     1 !  NOTE:
+     1 !  <<REL=01.0,VER=001,CHG=0000,SAMPLE,01012024>>
+     1 !  initial version (synthetic sample)
+     1 !
+     2 !  NOTE:
+     2 !  Ship a paid order.
+     2 !
+     3 !  READ order_header WHERE order_header id = import shipment order_id
+     3 !
+     4 !  +->IF order_header status <> "P"
+     5 !  !  EXIT STATE IS shp001e_order_not_paid
+     5 !
+     6<------ESCAPE
+     6 !  +--
+     6 !
+     7 !  SET shipment shipped_date TO current date
+     7 !
+     8 !  CREATE shipment
+     8 !
+     9 !  SET order_header status TO "S"
+     9 !
+    10 !  UPDATE order_header
+    10 !
+    11 !  USE shp_upd_status
+    11 !     WHICH IMPORTS: Entity View import shipment TO Entity View import shipment
+    11 !     WHICH EXPORTS: <none> FROM Work View export g_error_work
+    11 !
+       +---

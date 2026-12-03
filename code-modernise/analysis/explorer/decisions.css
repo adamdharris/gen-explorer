@@ -1,0 +1,60 @@
+/* The decision review deck (decisions.html): the queue at the left, one record at the right. */
+main.dr-layout { flex: 1; display: grid; grid-template-columns: 300px minmax(0, 1fr); min-height: 0; }
+.dr-queue { overflow: auto; border-right: 1px solid var(--border); background: var(--surface-1); padding: 4px 0 16px; }
+.dr-queue h3 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--text-secondary); margin: 10px 12px 4px; }
+.dr-queue-list { list-style: none; margin: 0; padding: 0; }
+.dr-item { display: flex; gap: 8px; width: 100%; text-align: left; font: inherit; font-size: 12px; color: inherit; background: none;
+  border: 0; border-left: 3px solid transparent; padding: 4px 10px 4px 9px; cursor: pointer; }
+.dr-item:hover { background: var(--surface-2); }
+.dr-item[aria-current="true"] { background: var(--highlight); border-left-color: var(--series-1); }
+.dr-item-t { min-width: 0; overflow-wrap: anywhere; }
+.dr-item-t .muted { font-size: 11px; }
+.dr-mark { flex: none; width: 16px; text-align: center; font-weight: 700; color: var(--text-muted); }
+.dr-mark.confirmed { color: var(--good); }
+.dr-mark.wrong { color: var(--critical); }
+.dr-mark.discuss { color: var(--text-secondary); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.dr-card { overflow: auto; padding: 10px 20px 24px; }
+.dr-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.dr-card h2 { font-size: 18px; margin: 8px 0 0; }
+.dr-card h3 { font-size: 13px; margin: 12px 0 6px; }
+.dr-kind { display: inline-block; padding: 0 6px; border-radius: 8px; font-size: 11px; border: 1px solid var(--series-1); }
+.dr-kind.action { border-color: var(--series-3); }
+.dr-kind.reject { border-color: var(--critical); border-style: dashed; }
+.dr-why { margin: 6px 0; padding: 6px 8px; border-left: 3px solid var(--series-4); background: var(--surface-1); }
+.dr-fields, .dr-agents { margin: 8px 0; }
+.dr-field { margin: 3px 0; }
+.dr-field ul { margin: 2px 0 0; padding-left: 20px; }
+.dr-agents { padding: 6px 10px; border: 1px solid var(--grid); border-radius: 4px; background: var(--surface-1); }
+.dr-agents h3 { margin-top: 2px; }
+.dr-rej { color: var(--critical); }
+.dr-blind-note { padding: 6px 8px; border: 1px dashed var(--axis); border-radius: 4px; color: var(--text-secondary); }
+
+/* The quotes and the code side by side; one column in a narrow window. */
+.dr-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 1299px) { .dr-side { grid-template-columns: minmax(0, 1fr); } }
+.dr-quote { margin: 0 0 10px; }
+.dr-quote blockquote { margin: 0; padding: 4px 10px; border-left: 3px solid var(--series-2); background: var(--surface-1); font-style: italic; }
+.dr-quote figcaption { margin-top: 3px; font-size: 12px; }
+.dr-warn { color: var(--critical); }
+.dr-rule { margin: 0 0 12px; padding: 6px 10px; border: 1px solid var(--grid); border-left: 3px solid var(--series-1); border-radius: 0 4px 4px 0; }
+.dr-rule > div { margin: 3px 0; }
+.dr-sme-q { padding: 4px 6px; background: var(--highlight); border-radius: 4px; }
+
+/* The verdict. */
+.dr-verdict { margin-top: 14px; padding: 10px 12px; border: 1px solid var(--axis); border-radius: 6px; background: var(--surface-1); max-width: 900px; }
+.dr-verdict fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.dr-verdict legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+.dr-radio { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.dr-radio kbd { font: 11px/1 ui-monospace, monospace; padding: 1px 4px; border: 1px solid var(--axis); border-radius: 3px; color: var(--text-muted); }
+.dr-note-l { display: block; margin-top: 10px; font-weight: 600; }
+.dr-verdict textarea { width: 100%; font: inherit; margin-top: 4px; padding: 4px 6px; border: 1px solid var(--axis); border-radius: 4px; background: var(--page); color: inherit; }
+.dr-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.tb-btn.primary { border-color: var(--series-1); font-weight: 600; }
+.dr-status { margin: 6px 0 0; min-height: 1.4em; }
+.dr-keys { margin: 4px 0 0; font-size: 11px; }
+.dr-route { display: inline-block; padding: 1px 8px; border: 1px dashed var(--axis); border-radius: 10px; font-size: 12px; color: var(--text-secondary); }
+.dr-route.on { border-style: solid; border-color: var(--good); }
+@media (max-width: 1099px) { main.dr-layout { grid-template-columns: 220px minmax(0, 1fr); } }
+.dr-layout > .state { grid-column: 1 / -1; align-self: start; }

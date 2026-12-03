@@ -1,0 +1,8 @@
+3d-force-graph 1.80.1 (dist/3d-force-graph.min.js, the UMD build: it bundles three and d3-force-3d)
+Source: https://registry.npmjs.org/3d-force-graph/-/3d-force-graph-1.80.1.tgz
+Licence: MIT (LICENSE)
+sha256 13088340aad408156064fd120c3bc3a47c93a3cc45b8f132d6284b20e2223be9  3d-force-graph.min.js
+
+home.html loads it with a plain script tag after the first paint; it defines the global ForceGraph3D. It uses the
+three that it bundles (window.THREE is not set), so the page never loads a second copy of three. No npm build.
+Downloaded 6 Nov 2026 for home.html (the docs graph).

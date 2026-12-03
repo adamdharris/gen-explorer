@@ -1,0 +1,138 @@
+/* The case life cycle page (lifecycle.html), in the pattern of a Pega case life cycle. It also uses the list and panel
+   styles of legislation.css and rules.css. */
+.lc-board { padding-bottom: 24px; }
+.lc-row { margin: 10px 0 18px; }
+.lc-row-name { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); margin: 0 0 6px; font-weight: 600; }
+.lc-columns { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 1fr); gap: 8px; overflow-x: auto; padding-bottom: 6px;
+  scrollbar-width: thin; }
+.lc-row.alternate .lc-columns, .lc-row.reference .lc-columns { grid-auto-columns: minmax(230px, 320px); justify-content: start; }
+
+/* Stage header: a chevron. The first stage has a green bar, an end stage a red bar. */
+.lc-stage { min-width: 0; }
+.lc-stage-head { display: flex; flex-direction: column; align-items: flex-start; width: 100%; padding: 7px 26px 7px 14px; border: 0;
+  background: #565a73; color: #fff; font: inherit; text-align: left; cursor: pointer;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 10px 50%);
+  box-shadow: inset 0 -3px 0 transparent; }
+.lc-stage-head.first { clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%); }
+.lc-row.alternate .lc-stage-head, .lc-row.reference .lc-stage-head { clip-path: none; border-radius: 4px 4px 0 0; }
+.lc-row.reference .lc-stage-head { background: var(--neutral); }
+.lc-stage-head.first { box-shadow: inset 0 -3px 0 var(--good); }
+.lc-stage-head.end { box-shadow: inset 0 -3px 0 var(--critical); }
+.lc-stage-head:hover, .lc-stage-head.on { background: #3e4258; }
+.lc-stage-head:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.lc-stage-name { font-size: 14px; font-weight: 600; }
+.lc-stage-count { font-size: 11px; opacity: .85; }
+
+/* Processes: one box for each procedure section, with its steps. */
+.lc-process { margin-top: 6px; padding: 6px; border: 1px solid var(--grid); background: var(--surface-1); border-radius: 4px; }
+.lc-process-name { font-size: 12px; color: var(--text-secondary); margin: 0 2px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lc-step { display: flex; align-items: center; gap: 8px; width: 100%; margin: 3px 0; padding: 0 8px 0 0; min-height: 30px;
+  border: 0; background: var(--surface-2); font: inherit; color: inherit; text-align: left; cursor: pointer; border-radius: 3px; }
+.lc-step:hover { background: var(--highlight); }
+.lc-step.on { background: var(--highlight); box-shadow: inset 0 0 0 1px var(--series-1); }
+.lc-step:focus-visible { outline: 2px solid var(--series-1); outline-offset: 1px; }
+.lc-step-name { flex: 1; min-width: 0; padding: 4px 0; line-height: 1.3; }
+.lc-step.p0 .lc-step-name { font-weight: 600; }
+.lc-icon { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 28px; align-self: stretch; min-height: 30px;
+  color: #fff; font-style: normal; font-size: 13px; border-radius: 3px 0 0 3px; }
+.lc-icon.staff { background: var(--series-3); }
+.lc-icon.check { background: var(--series-4); }
+.lc-icon.fact { background: var(--neutral); }
+.lc-n { font-size: 11px; color: var(--text-secondary); border: 1px solid var(--axis); border-radius: 8px; padding: 0 5px; }
+.lc-cover { font-size: 13px; font-weight: 400; }
+.lc-cover.supports { color: var(--good); }
+.lc-cover.conflicts { color: var(--critical); }
+.lc-cover.context { color: var(--text-muted); }
+.lc-cover.none { color: var(--warning); }
+.lc-cover.unassessed { color: var(--text-muted); font-weight: 700; }
+.lc-empty { margin: 8px 4px; }
+
+/* The legend in the filter bar. */
+.lc-legend { display: inline-flex; flex-wrap: wrap; gap: 10px; align-items: center; color: var(--text-secondary); font-size: 12px; }
+.lc-legend > span { display: inline-flex; align-items: center; gap: 4px; }
+.lc-legend .lc-icon { width: 18px; min-height: 18px; border-radius: 3px; font-size: 11px; }
+.lc-sep { width: 1px; height: 16px; background: var(--axis); }
+
+/* The panel. */
+.lc-tabs { margin: 10px 0 6px; }
+.lc-tab-body h3:first-child { margin-top: 6px; }
+.lc-list li { margin: 3px 0; }
+.lc-crumb { font-size: 12px; color: var(--text-muted); margin-bottom: 2px; }
+
+/* The BPMN menu in the filter bar. */
+.lc-menu { position: relative; }
+.lc-menu > summary { list-style: none; cursor: pointer; padding: 4px 12px; border: 1px solid var(--axis); border-radius: 6px;
+  background: var(--surface-1); color: var(--text-primary); font-weight: 600; }
+.lc-menu > summary::-webkit-details-marker { display: none; }
+.lc-menu[open] > summary, .lc-menu > summary:hover { border-color: var(--series-1); }
+.lc-menu > summary:focus-visible { outline: 2px solid var(--series-1); outline-offset: 1px; }
+.lc-menu-list { position: absolute; z-index: 5; top: calc(100% + 4px); left: 0; width: 300px; padding: 4px; border: 1px solid var(--grid);
+  border-radius: 6px; background: var(--surface-1); box-shadow: 0 4px 14px rgba(0, 0, 0, .14); }
+.lc-menu-list a { display: flex; flex-direction: column; padding: 6px 8px; border-radius: 4px; text-decoration: none; color: inherit; }
+.lc-menu-list a:hover, .lc-menu-list a:focus-visible { background: var(--highlight); outline: none; }
+.lc-menu-list a b { font-weight: 600; color: var(--series-1); }
+.lc-menu-list a span { font-size: 11px; }
+.lc-menu-note { margin: 4px 8px 2px; font-size: 11px; }
+.lc-menu-off { font: inherit; padding: 4px 12px; border: 1px solid var(--grid); border-radius: 6px; background: var(--surface-2); color: var(--text-muted); }
+
+/* The Process map view: the .bpmn file in the bpmn-js viewer, with a map bar. The board filters and legend do not apply. */
+body.lc-view-map #show, body.lc-view-map #legend { display: none; }
+.lc-view-map .lc-board { display: flex; flex-direction: column; padding-bottom: 8px; }
+.lc-map { display: flex; flex-direction: column; flex: 1; min-height: 0; }
+.lc-map-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 2px 0 4px; font-size: 12px; }
+.lc-map-bar button, .lc-map-bar select { font: inherit; min-width: 30px; padding: 2px 8px; border: 1px solid var(--axis); border-radius: 6px;
+  background: var(--surface-1); color: inherit; cursor: pointer; }
+.lc-map-bar button:hover, .lc-map-bar select:hover { border-color: var(--series-1); }
+.lc-map-bar button[aria-pressed="true"] { border-color: var(--series-1); color: var(--series-1); }
+.lc-scenario { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: 6px; }
+.lc-scenario label { display: inline-flex; align-items: center; gap: 4px; }
+.lc-find { position: relative; margin-left: 6px; }
+.lc-search { font: inherit; width: 240px; padding: 3px 8px; border: 1px solid var(--axis); border-radius: 6px; background: var(--surface-1); color: inherit; }
+.lc-search:focus-visible { outline: 2px solid var(--series-1); outline-offset: 1px; }
+.lc-hits { position: absolute; z-index: 20; top: calc(100% + 4px); left: 0; width: 380px; max-height: 320px; overflow: auto; margin: 0; padding: 4px;
+  list-style: none; border: 1px solid var(--grid); border-radius: 6px; background: var(--surface-1); box-shadow: 0 4px 14px rgba(0, 0, 0, .14); }
+.lc-hits li.muted { padding: 4px 8px; }
+.lc-map-bar .lc-hits button { display: block; width: 100%; padding: 5px 8px; border: 0; border-radius: 4px; text-align: left; background: none; }
+.lc-map-bar .lc-hits button:hover, .lc-map-bar .lc-hits button:focus-visible { background: var(--highlight); outline: none; }
+.lc-map-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 4px; font-size: 12px; color: var(--text-secondary); }
+.lc-map-legend > span { display: inline-flex; align-items: center; gap: 4px; }
+.lc-map-legend[hidden] { display: none; }
+.lc-swatch { display: inline-block; width: 14px; height: 10px; border: 1px solid var(--axis); border-radius: 2px; }
+.lc-map-hint { margin: 0 0 6px; font-size: 12px; }
+.lc-map-canvas { position: relative; flex: 1; min-height: 360px; overflow: hidden; border: 1px solid var(--grid); border-radius: 4px; background: var(--surface-1); }
+/* explorer.css sets "svg text { fill }" for the d3 charts. Give the bpmn-js labels the theme text colour. */
+.lc-map-canvas svg text { fill: var(--text-primary); font-family: Arial, sans-serif; }
+/* The bpmn-js controls (breadcrumbs, drill-down icon) in the explorer palette. */
+.lc-map-canvas .bio-theme-parent, .lc-map-canvas .bjs-container { --bio-surface-subtle: var(--surface-2); --bio-border: var(--axis);
+  --bio-primary: var(--series-1); --bio-focus: var(--series-1); }
+.lc-map-canvas .bjs-breadcrumbs { top: 8px; left: 8px; padding: 2px 8px; font-size: 13px; }
+.lc-map-canvas .djs-minimap { background: var(--surface-1); border-color: var(--grid); }
+/* The Minimap button in the map bar opens and closes the minimap, so hide the plugin's own toggle. */
+.lc-map-canvas .djs-minimap .toggle { display: none; }
+.lc-map-canvas .djs-minimap:not(.open) { display: none; }
+/* The bpmn.io watermark must stay fully visible (bpmn.io License). Give it a light ground in the dark theme. */
+.lc-map-canvas .bjs-powered-by { background: #fff; border-radius: 4px; padding: 2px; }
+
+/* Markers (canvas.addMarker) on the map. */
+.lc-map-canvas .djs-element.lc-hot { cursor: pointer; }
+.lc-map-canvas .djs-element.lc-hot:hover .djs-visual > :first-child { stroke: var(--series-1) !important; }
+.lc-map-canvas .djs-element.lc-on .djs-visual > :first-child { stroke: var(--series-1) !important; stroke-width: 3.5px !important; }
+.lc-map-canvas .djs-element.lc-hit .djs-visual > :first-child { stroke: var(--series-2) !important; stroke-width: 3px !important; stroke-dasharray: 6 3; }
+.lc-map-canvas .djs-element.lc-path .djs-visual > :first-child { stroke: var(--series-2) !important; stroke-width: 3px !important; }
+.lc-map-canvas .djs-element.lc-dim { opacity: .22; }
+/* The coverage heatmap. A stage: the part of its steps with a confirmed code rule. A step: its coverage mark. */
+.lc-heat-0 .djs-visual > :first-child, .lc-swatch.lc-heat-0 { fill: color-mix(in srgb, var(--warning) 30%, var(--surface-1)) !important; background: color-mix(in srgb, var(--warning) 30%, var(--surface-1)); }
+.lc-heat-1 .djs-visual > :first-child, .lc-swatch.lc-heat-1 { fill: color-mix(in srgb, var(--good) 14%, var(--surface-1)) !important; background: color-mix(in srgb, var(--good) 14%, var(--surface-1)); }
+.lc-heat-2 .djs-visual > :first-child, .lc-swatch.lc-heat-2 { fill: color-mix(in srgb, var(--good) 28%, var(--surface-1)) !important; background: color-mix(in srgb, var(--good) 28%, var(--surface-1)); }
+.lc-heat-3 .djs-visual > :first-child, .lc-swatch.lc-heat-3 { fill: color-mix(in srgb, var(--good) 42%, var(--surface-1)) !important; background: color-mix(in srgb, var(--good) 42%, var(--surface-1)); }
+.lc-heat-4 .djs-visual > :first-child, .lc-swatch.lc-heat-4 { fill: color-mix(in srgb, var(--good) 56%, var(--surface-1)) !important; background: color-mix(in srgb, var(--good) 56%, var(--surface-1)); }
+.lc-cov-supports .djs-visual > :first-child, .lc-swatch.lc-cov-supports { fill: color-mix(in srgb, var(--good) 35%, var(--surface-1)) !important; background: color-mix(in srgb, var(--good) 35%, var(--surface-1)); }
+.lc-cov-conflicts .djs-visual > :first-child, .lc-swatch.lc-cov-conflicts { fill: color-mix(in srgb, var(--critical) 35%, var(--surface-1)) !important; background: color-mix(in srgb, var(--critical) 35%, var(--surface-1)); }
+.lc-cov-context .djs-visual > :first-child, .lc-swatch.lc-cov-context { fill: var(--surface-2) !important; background: var(--surface-2); }
+.lc-cov-unassessed .djs-visual > :first-child, .lc-swatch.lc-cov-unassessed { fill: var(--surface-1) !important; background: var(--surface-1); }
+.lc-cov-none .djs-visual > :first-child, .lc-swatch.lc-cov-none { fill: color-mix(in srgb, var(--warning) 30%, var(--surface-1)) !important; background: color-mix(in srgb, var(--warning) 30%, var(--surface-1)); }
+.lc-heat-tag { display: inline-block; padding: 0 5px; font: 600 10px/14px Arial, sans-serif; color: var(--page); background: var(--text-primary); border-radius: 7px;
+  pointer-events: none; white-space: nowrap; }
+/* Journeys (build_journeys.py): the Journey picker beside the BPMN menu. */
+.lc-journey { display: inline-flex; align-items: center; gap: 6px; margin-right: 8px; font-weight: 600; }
+.lc-journey select { font-weight: 400; max-width: 22rem; }

@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Python dependencies
+        run: pip install "mcp==1.12.4" "pydantic==2.10.6" fastapi uvicorn httpx sse-starlette markdown
+      - name: Check the JavaScript syntax
+        run: |
+          for f in code-modernise/analysis/explorer/*.js; do node --check "$f"; done
+      - name: Build the sample slice
+        working-directory: code-modernise
+        run: python -I analysis/explorer/build_all.py
+      - name: Check the docs
+        working-directory: code-modernise
+        run: python -I analysis/explorer/build_docs.py --check
+      - name: Run the tests
+        working-directory: code-modernise
+        run: |
+          python -I analysis/explorer/test_chain.py
+          python -I analysis/explorer/test_slices.py
+          python -I analysis/explorer/test_docs.py
+          python -I analysis/explorer/service/test_review_items.py
+          python -I analysis/explorer/service/test_decision_reviews.py
+          python -I analysis/explorer/service/test_gate_routes.py

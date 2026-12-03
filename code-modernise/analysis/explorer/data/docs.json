@@ -1,0 +1,1581 @@
+{
+ "built": "2026-12-04T08:17:01+10:00",
+ "edition": "internal",
+ "site": {
+  "title": "CA Gen explorer: docs and learning",
+  "tagline": "The course, the handbooks, the how-tos and the glossary for the BAs, SMEs and engineers who work with the explorer."
+ },
+ "roles": [
+  {
+   "id": "ba",
+   "label": "Business analyst",
+   "page": "start/ba",
+   "blurb": "Read the rules and the processes, and turn them into requirements."
+  },
+  {
+   "id": "sme",
+   "label": "Subject matter expert",
+   "page": "start/sme",
+   "blurb": "Check what AI extracted from the code against how the business works."
+  },
+  {
+   "id": "eng",
+   "label": "Engineer",
+   "page": "start/eng",
+   "blurb": "Build the data, run the skills and extend the explorer."
+  }
+ ],
+ "stats": {
+  "pages": 4,
+  "planned": 0,
+  "sections": 3,
+  "words": 522,
+  "terms": 67,
+  "explorerLinks": 0,
+  "byEdition": {
+   "internal": 4
+  },
+  "byStatus": {
+   "draft": 4
+  },
+  "byType": {
+   "howto": 2,
+   "path": 1,
+   "reference": 1
+  },
+  "errors": 0,
+  "warnings": 0
+ },
+ "sections": [
+  {
+   "id": "start-here",
+   "title": "Start here",
+   "pages": [
+    "start/eng"
+   ]
+  },
+  {
+   "id": "how-to",
+   "title": "How to",
+   "pages": [
+    "howto/open-the-explorer",
+    "howto/build-from-a-clone"
+   ]
+  },
+  {
+   "id": "other",
+   "title": "Other pages",
+   "pages": [
+    "CONTRIBUTING"
+   ]
+  }
+ ],
+ "pages": {
+  "start/eng": {
+   "title": "Start here as an engineer",
+   "summary": "Day one for an engineer: get the repository, build the sample data, open the explorer and run the checks.",
+   "type": "path",
+   "audience": [
+    "eng"
+   ],
+   "level": "beginner",
+   "edition": "internal",
+   "owner": "gen-explorer",
+   "reviewed": "2026-12-04",
+   "status": "draft",
+   "sources": [
+    "analysis/explorer/README.md",
+    "analysis/explorer/build_all.py",
+    "analysis/explorer/slices.py"
+   ],
+   "slices": [],
+   "sliceBlocks": [],
+   "section": "start-here",
+   "prev": null,
+   "next": "howto/open-the-explorer",
+   "html": "<p>For: engineers who set up the explorer for the first time.</p>\n<ol>\n<li>Clone the repository. The explorer is in <code>code-modernise/analysis/explorer/</code>.</li>\n<li><a href=\"#/read/howto/build-from-a-clone\" class=\"dlink\">Build the data</a> of the synthetic slice <code>sample_orders</code>.</li>\n<li><a href=\"#/read/howto/open-the-explorer\" class=\"dlink\">Open the explorer</a>.</li>\n<li>Run the checks. Each <code>test_*.py</code> file in the explorer folder prints how many checks passed.</li>\n</ol>\n<p>To explore your own CA Gen source, add a slice to <code>slices.py</code>, put its <code>.pad</code> files in <code>inputs/legacy/&lt;slice&gt;/</code> and write a <a href=\"#/glossary/topology\" class=\"term\" data-term=\"topology\" title=\"The machine-readable map of a system's domains, modules, data stores, jobs and screens, with call, dispatch, read and write edges, entry points, dead-end candidates and persona flows.\">topology</a> script in <code>inputs/analysis/&lt;slice&gt;/</code>. Use <code>inputs/analysis/sample_orders/extract_topology.py</code> as the model.</p>",
+   "headings": [],
+   "words": 111,
+   "techSources": [
+    "analysis/explorer/README.md",
+    "analysis/explorer/build_all.py",
+    "analysis/explorer/slices.py"
+   ],
+   "sourceLinks": []
+  },
+  "howto/open-the-explorer": {
+   "title": "Open the explorer",
+   "summary": "Start a local web server for the explorer pages, then open the pages at localhost.",
+   "type": "howto",
+   "audience": [
+    "ba",
+    "sme",
+    "eng"
+   ],
+   "level": "beginner",
+   "edition": "internal",
+   "owner": "gen-explorer",
+   "reviewed": "2026-12-04",
+   "status": "draft",
+   "sources": [
+    "analysis/explorer/README.md",
+    "../.claude/launch.json"
+   ],
+   "slices": [],
+   "sliceBlocks": [],
+   "section": "how-to",
+   "prev": "start/eng",
+   "next": "howto/build-from-a-clone",
+   "html": "<p>For: anyone who wants to see the explorer in a browser.</p>\n<p>The explorer is a set of static pages that read JSON files from <code>data/</code>. They need a local web server. They do not open from <code>file://</code>.</p>\n<p>From the repository folder, run:</p>\n<pre><code class=\"language-bash\">python3 -m http.server 8778 --bind 127.0.0.1 --directory code-modernise/analysis/explorer\n</code></pre>\n<p>Open <code>http://localhost:8778/index.html</code> for the System Explorer and <code>http://localhost:8778/code.html</code> for the Code Explorer. Stop the server with Ctrl+C.</p>\n<p>The Claude desktop app has the launch entry <code>gen-explorer</code> for the same command.</p>",
+   "headings": [],
+   "words": 101,
+   "techSources": [
+    "analysis/explorer/README.md",
+    "../.claude/launch.json"
+   ],
+   "sourceLinks": []
+  },
+  "howto/build-from-a-clone": {
+   "title": "Build the explorer data from a clone",
+   "summary": "Build the data files of the synthetic sample from the inputs in the repository.",
+   "type": "howto",
+   "audience": [
+    "eng"
+   ],
+   "level": "beginner",
+   "edition": "internal",
+   "owner": "gen-explorer",
+   "reviewed": "2026-12-04",
+   "status": "draft",
+   "sources": [
+    "analysis/explorer/build_all.py",
+    "analysis/explorer/paths.py"
+   ],
+   "slices": [],
+   "sliceBlocks": [],
+   "section": "how-to",
+   "prev": "howto/open-the-explorer",
+   "next": "CONTRIBUTING",
+   "html": "<p>For: engineers who build the data files.</p>\n<p>A clone reads its inputs from <code>inputs/analysis/</code> and <code>inputs/legacy/</code>. The repository holds one synthetic slice, <code>sample_orders</code>: invented blocks, entities and rules, with no real source.</p>\n<pre><code class=\"language-bash\">cd code-modernise/analysis/explorer\npython3 -I build_all.py\n</code></pre>\n<p>The build writes <code>data/&lt;slice&gt;/</code> and <code>data/slices.json</code>. A build with no input for a slice says so and goes on. The last lines say which parts of the explorer the slice has no data for.</p>\n<p>Set <code>GEN_EXPLORER_INPUTS</code> to another folder that holds <code>analysis/</code> and <code>legacy/</code> to build from your own source.</p>",
+   "headings": [],
+   "words": 108,
+   "techSources": [
+    "analysis/explorer/build_all.py",
+    "analysis/explorer/paths.py"
+   ],
+   "sourceLinks": []
+  },
+  "CONTRIBUTING": {
+   "title": "Write a docs page",
+   "summary": "The header and the writing rules of a docs page.",
+   "type": "reference",
+   "audience": [
+    "eng"
+   ],
+   "level": "beginner",
+   "edition": "internal",
+   "owner": "gen-explorer",
+   "reviewed": "2026-12-04",
+   "status": "draft",
+   "sources": [
+    "analysis/explorer/build_docs.py"
+   ],
+   "slices": [],
+   "sliceBlocks": [],
+   "section": "other",
+   "prev": "howto/build-from-a-clone",
+   "next": null,
+   "html": "<p>For: engineers who add or change a docs page.</p>\n<h2 id=\"folders\">Folders</h2>\n<p>Pages are in <code>start/</code>, <code>howto/</code>, <code>learn/</code>, <code>reference/</code>, <code>decisions/</code> and <code>case-study/</code>. The order of the sections and the pages is in <code>README.md</code>. Terms are in <code>glossary.json</code>.</p>\n<h2 id=\"page-header\">Page header</h2>\n<p>Each page starts with a header. Use only plain values and inline lists.</p>\n<pre><code class=\"language-yaml\">---\ntitle: Open the explorer\nsummary: One sentence that says what the page is for.\ntype: howto\naudience: [eng]\nlevel: beginner\nedition: internal\nowner: gen-explorer\nreviewed: 2026-12-04\nstatus: draft\nsources: [analysis/explorer/README.md]\n---\n</code></pre>\n<p><code>type</code> is one of path, lesson, handbook, howto, reference, decision, case-study, resource or index. <code>audience</code> is one or more of ba, sme and eng. <code>level</code> is beginner, intermediate or advanced. <code>status</code> is draft until a person has checked the page, then reviewed.</p>\n<p>After the header, give a <code>For:</code> line.</p>\n<h2 id=\"links\">Links</h2>\n<p>A relative link to a <code>.md</code> page becomes a link inside the docs. A link of the form <code>explorer:block/&lt;slice&gt;/&lt;id&gt;</code>, <code>explorer:rule/&lt;slice&gt;/&lt;id&gt;</code>, <code>explorer:entity/&lt;slice&gt;/&lt;name&gt;</code> or <code>explorer:page/&lt;id&gt;</code> opens the explorer. A target that does not exist is an error.</p>\n<h2 id=\"check-before-you-commit\">Check before you commit</h2>\n<pre><code class=\"language-bash\">python -I build_docs.py --check\n</code></pre>",
+   "headings": [
+    {
+     "id": "folders",
+     "text": "Folders",
+     "level": 2
+    },
+    {
+     "id": "page-header",
+     "text": "Page header",
+     "level": 2
+    },
+    {
+     "id": "links",
+     "text": "Links",
+     "level": 2
+    },
+    {
+     "id": "check-before-you-commit",
+     "text": "Check before you commit",
+     "level": 2
+    }
+   ],
+   "words": 202,
+   "techSources": [
+    "analysis/explorer/build_docs.py"
+   ],
+   "sourceLinks": []
+  }
+ },
+ "glossary": [
+  {
+   "id": "analysis-area",
+   "term": "Analysis area",
+   "aliases": [
+    "aa:"
+   ],
+   "definition": "A set of entity types that an analysis stream tagged in the graph, for example Orders Discovery. ERD sets use analysis areas first, then subject areas.",
+   "edition": "internal",
+   "audience": [
+    "ba",
+    "eng"
+   ],
+   "sources": [
+    "analysis/explorer/build_erd_data.py",
+    "analysis/explorer/fetch_erd_graph.py"
+   ],
+   "pages": []
+  },
+  {
+   "id": "attribute-use-kind",
+   "term": "Attribute use kind",
+   "aliases": [],
+   "definition": "How a block uses an attribute: test (in a condition), set (the target of SET, MOVE or INTO), read (filled by a READ), in and out (passed to or from a called block), or use (any other reference).",
+   "edition": "internal",
+   "audience": [
+    "eng",
+    "ba"
+   ],
+   "sources": [
+    "analysis/explorer/build_attribute_usage.py"
+   ],
+   "pages": []
+  },
+  {
+   "id": "baseline",
+   "term": "Baseline",
+   "aliases": [
+    "BASELINE.md"
+   ],
+   "definition": "The per-test results of the existing suite on the old version, read from the runner's own result files, which the new version must reproduce.",
+   "edition": "public",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/scripts/baseline_diff.py"
+   ],
+   "pages": []
+  },
+  {
+   "id": "bolt-ai-dlc",
+   "term": "Bolt (AI-DLC)",
+   "aliases": [
+    "AI-DLC bolt"
+   ],
+   "definition": "A short AI-DLC delivery cycle, of hours to days, that ends at a validation gate.",
+   "edition": "public",
+   "audience": [
+    "eng",
+    "ba"
+   ],
+   "sources": [
+    "https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/"
+   ],
+   "pages": []
+  },
+  {
+   "id": "bsd-action-block",
+   "term": "BSD action block",
+   "aliases": [
+    "Business System Design action block"
+   ],
+   "definition": "An action block made in the business system design part of a CA Gen model. Most action blocks in the models are of this type.",
+   "edition": "internal",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "neo4j-sandpit:ACTION_BLOCK"
+   ],
+   "pages": []
+  },
+  {
+   "id": "c4-model",
+   "term": "C4 model",
+   "aliases": [
+    "C4 diagram"
+   ],
+   "definition": "A way to draw software architecture at four levels: context, containers, components and code. The brief uses it for the target architecture.",
+   "edition": "public",
+   "audience": [
+    "eng",
+    "ba"
+   ],
+   "sources": [
+    "https://c4model.com/"
+   ],
+   "pages": []
+  },
+  {
+   "id": "ca-gen-view",
+   "term": "CA Gen view",
+   "aliases": [
+    "import view",
+    "export view",
+    "entity action view"
+   ],
+   "definition": "A named set of attribute values in a CA Gen block. An import view receives data from the caller, an export view returns data, and an entity action view holds the rows that the block reads or writes.",
+   "edition": "public",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "https://techdocs.broadcom.com/us/en/ca-mainframe-software/devops/ca-gen.html"
+   ],
+   "pages": []
+  },
+  {
+   "id": "canary-deliberate-break",
+   "term": "Canary (deliberate break)",
+   "aliases": [
+    "deliberate break"
+   ],
+   "definition": "A deliberate one-line break in the new code, for example a changed rounding mode, that must turn the tests red. It proves that the tests can fail. It is not the same as a canary release, in which a small group of users gets the new version first.",
+   "edition": "public",
+   "audience": [
+    "eng",
+    "ba"
+   ],
+   "sources": [
+    "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/commands/modernize-verify.md"
+   ],
+   "pages": []
+  },
+  {
+   "id": "capability-state",
+   "term": "Capability state",
+   "aliases": [
+    "not_built",
+    "not_in_scope"
+   ],
+   "definition": "A flag that says whether a data bundle is ready, not built, not in scope or failed, so a missing bundle or a database failure does not look like a valid empty result.",
+   "edition": "internal",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "analysis/explorer/data-layer-migration-research.md"
+   ],
+   "pages": []
+  },
+  {
+   "id": "change-log-comment",
+   "term": "Change log comment",
+   "aliases": [
+    "CHANGE_LOG"
+   ],
+   "definition": "A comment line in an action block that records a change: the release, the version, the date and the change ID. The GEN graph turns these comments into properties.",
+   "edition": "internal",
+   "audience": [
+    "eng",
+    "ba"
+   ],
+   "sources": [
+    "neo4j-sandpit:STATEMENT"
+   ],
+   "pages": []
+  },
+  {
+   "id": "characterisation-test",
+   "term": "Characterisation test",
+   "aliases": [
+    "characterization test",
+    "golden master test",
+    "golden master"
+   ],
+   "definition": "A test that records what the legacy code actually does, with literal inputs and outputs, so a rewrite can be proven to do the same. The legacy is the oracle; a difference from the spec is flagged separately.",
+   "edition": "public",
+   "audience": [
+    "eng",
+    "ba"
+   ],
+   "sources": [
+    "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/agents/test-engineer.md",
+    "https://michaelfeathers.silvrback.com/characterization-testing"
+   ],
+   "pages": []
+  },
+  {
+   "id": "circuit-breaker",
+   "term": "Circuit breaker",
+   "aliases": [],
+   "definition": "A stop that ends a batch run when too many items fail, for example when a batch builds less than two thirds of its units.",
+   "edition": "public",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/workflows/uplift-migrate.js"
+   ],
+   "pages": []
+  },
+  {
+   "id": "code-city",
+   "term": "Code city",
+   "aliases": [
+    "3D code city"
+   ],
+   "definition": "A 3D software map in which domains are districts and blocks are buildings sized by lines of code. It shows place and size; full detail stays on 2D pages and tables.",
+   "edition": "public",
+   "audience": [
+    "eng",
+    "ba"
+   ],
+   "sources": [
+    "https://wettel.github.io/codecity.html"
+   ],
+   "pages": []
+  },
+  {
+   "id": "committed-inputs",
+   "term": "Committed inputs",
+   "aliases": [
+    "inputs/",
+    "sync_inputs.py",
+    "GEN_EXPLORER_INPUTS"
+   ],
+   "definition": "The outputs of the online and AI steps, kept in inputs/ so a clean clone can rebuild offline. sync_inputs.py keeps inputs/ current; run it with --check before you commit.",
+   "edition": "internal",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "analysis/explorer/README.md",
+    "analysis/explorer/sync_inputs.py"
+   ],
+   "pages": []
+  },
+  {
+   "id": "compatibility-layer",
+   "term": "Compatibility layer",
+   "aliases": [],
+   "definition": "Old read interfaces kept in place over the same data, so that outside callers keep working while the new system takes over. Each one retires when its last caller has moved.",
+   "edition": "public",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "https://martinfowler.com/articles/patterns-legacy-displacement/",
+    "https://microservices.io/patterns/refactoring/anti-corruption-layer.html"
+   ],
+   "pages": []
+  },
+  {
+   "id": "connect-mode",
+   "term": "Connect mode",
+   "aliases": [
+    "Connect these entity types",
+    "connect="
+   ],
+   "definition": "An ERD page mode that draws only the shortest paths between two or more chosen entity types, up to 1 to 4 relationships (default 3), and lists each pair with its steps and its first 5 paths.",
+   "edition": "internal",
+   "audience": [
+    "ba",
+    "eng"
+   ],
+   "sources": [
+    "analysis/explorer/README.md",
+    "analysis/explorer/erd.js"
+   ],
+   "pages": []
+  },
+  {
+   "id": "curated-label",
+   "term": "Curated label",
+   "aliases": [
+    "curated layer"
+   ],
+   "definition": "An upper-case label added to the GEN graph to make it easy to query, for example ENTITY, ACTION_BLOCK, STATEMENT or VIEW. The original CA Gen object type stays as a title-case label, for example BSD Action Block.",
+   "edition": "internal",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "neo4j-sandpit:ACTION_BLOCK"
+   ],
+   "pages": []
+  },
+  {
+   "id": "data-flow-diagram",
+   "term": "Data flow diagram",
+   "aliases": [
+    "DFD"
+   ],
+   "definition": "A diagram of the data going into and out of a subsystem. Level 0 shows it as one process with outside entities; level 1 splits it into processes and data stores.",
+   "edition": "public",
+   "audience": [
+    "ba",
+    "eng"
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Data-flow_diagram"
+   ],
+   "pages": []
+  },
+  {
+   "id": "db2-table",
+   "term": "DB2 table",
+   "aliases": [
+    "Implementation entity"
+   ],
+   "definition": "The physical table that stores an entity type in DB2, for example TJ66MK for MAKE. The explorer shows the table design, not its data.",
+   "edition": "internal",
+   "audience": [
+    "ba",
+    "eng"
+   ],
+   "sources": [
+    "analysis/explorer/fetch_erd_graph.py"
+   ],
+   "pages": []
+  },
+  {
+   "id": "dbt",
+   "term": "dbt",
+   "aliases": [
+    "data build tool"
+   ],
+   "definition": "A tool that builds warehouse tables and views from SQL and Python models, in layers, with tests.",
+   "edition": "public",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "https://docs.getdbt.com/docs/introduction"
+   ],
+   "pages": []
+  },
+  {
+   "id": "dbt-seed",
+   "term": "dbt seed",
+   "aliases": [],
+   "definition": "A small CSV file in the repository that dbt loads as a table, used to keep a rule or map as data.",
+   "edition": "public",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "https://docs.getdbt.com/docs/build/seeds"
+   ],
+   "pages": []
+  },
+  {
+   "id": "delta-catalog",
+   "term": "Delta catalog",
+   "aliases": [
+    "DELTA_CATALOG.md",
+    "delta card"
+   ],
+   "definition": "The list of breaking and behavioural changes between two versions of the same technology that this code actually hits, each with its file and line, a fix class (mechanical or judgement) and its blast radius.",
+   "edition": "public",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/agents/version-delta-analyst.md"
+   ],
+   "pages": []
+  },
+  {
+   "id": "domain-code",
+   "term": "Domain code",
+   "aliases": [
+    "Attribute domain"
+   ],
+   "definition": "The CA Gen data type of an attribute: T text, N number, D date, M time, Q timestamp. The ERD shows G, Y, Z and B as codes because they are not decoded.",
+   "edition": "internal",
+   "audience": [
+    "ba",
+    "eng"
+   ],
+   "sources": [
+    "analysis/explorer/build_erd_data.py"
+   ],
+   "pages": []
+  },
+  {
+   "id": "dual-execution-diff",
+   "term": "Dual-execution diff",
+   "aliases": [
+    "dual run",
+    "dual execution"
+   ],
+   "definition": "Run the same transaction or job on the old system and on the new code, on copies of the same data, then compare the resulting rows and files.",
+   "edition": "public",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/commands/modernize-transform.md"
+   ],
+   "pages": []
+  },
+  {
+   "id": "entity-access-edge",
+   "term": "Entity access edge",
+   "aliases": [],
+   "definition": "A curated edge in the GEN graph from an action block to an entity type it reads, creates, updates or deletes. The explorer does not read these edges yet.",
+   "edition": "internal",
+   "audience": [
+    "eng",
+    "ba"
+   ],
+   "sources": [
+    "neo4j-sandpit:ACTION_BLOCK"
+   ],
+   "pages": []
+  },
+  {
+   "id": "entity-view-definition",
+   "term": "Entity view definition",
+   "aliases": [
+    "VIEW node"
+   ],
+   "definition": "The encyclopaedia object for one view in an action block. One entity type or work attribute set sees it, and it belongs to the import, export or local views of the block.",
+   "edition": "internal",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "neo4j-sandpit:VIEW"
+   ],
+   "pages": []
+  },
+  {
+   "id": "entry-and-exit-criteria",
+   "term": "Entry and exit criteria",
+   "aliases": [
+    "entry criteria",
+    "exit criteria"
+   ],
+   "definition": "Checkable conditions in the brief that must be true before a phase starts and before it ends. Commands may tick them but not reword them.",
+   "edition": "public",
+   "audience": [
+    "ba",
+    "eng"
+   ],
+   "sources": [
+    "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/commands/modernize-brief.md"
+   ],
+   "pages": []
+  },
+  {
+   "id": "equivalence-case",
+   "term": "Equivalence case",
+   "aliases": [
+    "cases.json",
+    "EQUIVALENCE.json"
+   ],
+   "definition": "A pair of saved outputs, old and new, from the same input, compared byte for byte with declared masks and an optional small numeric tolerance. Only a person can approve a difference, with a reason.",
+   "edition": "public",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/scripts/compare.py"
+   ],
+   "pages": []
+  },
+  {
+   "id": "export-header",
+   "term": "Export header",
+   "aliases": [
+    "pad header"
+   ],
+   "definition": "Line 1 of a .pad export with the block name, export date and model. It always differs, so the comparison leaves it out.",
+   "edition": "internal",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "analysis/explorer/compare_production.py"
+   ],
+   "pages": []
+  },
+  {
+   "id": "external-action-block",
+   "term": "External action block",
+   "aliases": [
+    "EAB"
+   ],
+   "definition": "A CA Gen block whose logic is hand-written outside the model, in COBOL or Java, so an export of the model shows only its signature.",
+   "edition": "public",
+   "audience": [
+    "eng",
+    "ba"
+   ],
+   "sources": [
+    "https://techdocs.broadcom.com/us/en/ca-mainframe-software/devops/ca-gen.html"
+   ],
+   "pages": []
+  },
+  {
+   "id": "fresh-inputs",
+   "term": "Fresh inputs",
+   "aliases": [
+    "fresh-input check"
+   ],
+   "definition": "At least ten new inputs that the development did not use (boundaries, empty, large, unusual order) run on old and new and compared again, so a suite that only passes its own cases is caught.",
+   "edition": "public",
+   "audience": [
+    "eng",
+    "ba"
+   ],
+   "sources": [
+    "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/commands/modernize-verify.md"
+   ],
+   "pages": []
+  },
+  {
+   "id": "identifying-relationship",
+   "term": "Identifying relationship",
+   "aliases": [
+    "keyOfFrom",
+    "keyOfTo"
+   ],
+   "definition": "A relationship that is part of the primary identifier of one of its entity types. The ERD draws a relationship that is not part of a key as a dashed line.",
+   "edition": "internal",
+   "audience": [
+    "ba",
+    "eng"
+   ],
+   "sources": [
+    "analysis/explorer/build_erd_data.py"
+   ],
+   "pages": []
+  },
+  {
+   "id": "inferred-foreign-key-target",
+   "term": "Inferred foreign key target",
+   "aliases": [
+    "FK prefix match"
+   ],
+   "definition": "The table a foreign key column points to, found from the column name prefix (TJ66_CD points to TJ66MK). The graph does not give it, and the build leaves it empty when the prefix is not unique.",
+   "edition": "internal",
+   "audience": [
+    "ba",
+    "eng"
+   ],
+   "sources": [
+    "analysis/explorer/README.md"
+   ],
+   "pages": []
+  },
+  {
+   "id": "intent-md",
+   "term": "INTENT.md",
+   "aliases": [
+    "front door"
+   ],
+   "definition": "The file that records, word for word, what a person wants from a modernisation and what must stay true. Every later command reads it.",
+   "edition": "public",
+   "audience": [
+    "ba",
+    "eng"
+   ],
+   "sources": [
+    "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/commands/modernize.md"
+   ],
+   "pages": []
+  },
+  {
+   "id": "line-drift",
+   "term": "Line drift",
+   "aliases": [
+    "fileHash"
+   ],
+   "definition": "When the source in the source browser has changed since the local snapshot, so a line link opens the wrong line. A hash of each local file lets a later check find changed files.",
+   "edition": "internal",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "analysis/explorer/build_explorer_data.py"
+   ],
+   "pages": []
+  },
+  {
+   "id": "logical-and-physical-design",
+   "term": "Logical and physical design",
+   "aliases": [
+    "Technical design"
+   ],
+   "definition": "The logical design is the entity types, attributes and relationships of the business data. The physical design is the tables, columns, keys and storage that implement it. The ERD shows both.",
+   "edition": "internal",
+   "audience": [
+    "ba",
+    "eng"
+   ],
+   "sources": [
+    "analysis/explorer/fetch_erd_graph.py"
+   ],
+   "pages": []
+  },
+  {
+   "id": "mcp",
+   "term": "MCP",
+   "aliases": [
+    "Model Context Protocol"
+   ],
+   "definition": "Model Context Protocol, a protocol that lets an AI agent call tools on a server. A safe design gives agents read tools and propose-only writes, and a person confirms each write.",
+   "edition": "public",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "https://modelcontextprotocol.io/"
+   ],
+   "pages": []
+  },
+  {
+   "id": "model-label",
+   "term": "Model label",
+   "aliases": [
+    "obj_model_name"
+   ],
+   "definition": "The label on each node of the GEN graph that says which CA Gen model it comes from. Use it, or obj_model_name, to keep the two models apart, because many entity type names are in both.",
+   "edition": "internal",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "neo4j-sandpit:GEN"
+   ],
+   "pages": []
+  },
+  {
+   "id": "open-view",
+   "term": "open_view",
+   "aliases": [],
+   "definition": "The explorer service tool that opens a block, and optionally a rule, in every open Code Explorer page. It only navigates and writes nothing.",
+   "edition": "internal",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "analysis/explorer/service/server.py"
+   ],
+   "pages": []
+  },
+  {
+   "id": "optimistic-concurrency",
+   "term": "Optimistic concurrency",
+   "aliases": [
+    "concurrency timestamp"
+   ],
+   "definition": "A check that a record has not changed since it was read, using a timestamp or version token. If the token is blank and the check is skipped, two writers can overwrite each other.",
+   "edition": "public",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Optimistic_concurrency_control"
+   ],
+   "pages": []
+  },
+  {
+   "id": "pilot-and-playbook",
+   "term": "Pilot and playbook",
+   "aliases": [
+    "PLAYBOOK.md"
+   ],
+   "definition": "The first representative unit built end to end before any fan-out, and the written recipe it proves. Later agents follow the playbook and report its gaps.",
+   "edition": "public",
+   "audience": [
+    "eng",
+    "ba"
+   ],
+   "sources": [
+    "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/commands/modernize-uplift.md"
+   ],
+   "pages": []
+  },
+  {
+   "id": "pipeline-zones",
+   "term": "Pipeline zones",
+   "aliases": [
+    "platform.json"
+   ],
+   "definition": "The part of the 3D System city that draws the GEN pipeline from the rebuild's proposed map, built offline by build_platform.py; it shows the plan, not the deployed system.",
+   "edition": "internal",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "analysis/explorer/build_platform.py"
+   ],
+   "pages": []
+  },
+  {
+   "id": "primary-identifier",
+   "term": "Primary identifier",
+   "aliases": [],
+   "definition": "The attributes and relationships that identify one occurrence of an entity type. On the ERD a member attribute is marked pk.",
+   "edition": "internal",
+   "audience": [
+    "ba",
+    "eng"
+   ],
+   "sources": [
+    "analysis/explorer/build_erd_data.py"
+   ],
+   "pages": []
+  },
+  {
+   "id": "process-mining",
+   "term": "Process mining",
+   "aliases": [
+    "event log analysis"
+   ],
+   "definition": "Rebuilding the real process from case records (case id, activity, order) and comparing it with the documented process.",
+   "edition": "public",
+   "audience": [
+    "ba",
+    "eng"
+   ],
+   "sources": [
+    "https://www.tf-pm.org/resources/manifesto"
+   ],
+   "pages": []
+  },
+  {
+   "id": "rebuildable-projection",
+   "term": "Rebuildable projection",
+   "aliases": [
+    "graph projection",
+    "graph overlay"
+   ],
+   "definition": "A copy of selected records and relationships in a graph database that can be thrown away and rebuilt from the durable record. It is never a second master and never the approval gate.",
+   "edition": "internal",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "analysis/explorer/data-layer-migration-research.md"
+   ],
+   "pages": []
+  },
+  {
+   "id": "reciprocal-rank-fusion",
+   "term": "Reciprocal rank fusion",
+   "aliases": [
+    "RRF",
+    "hybrid search"
+   ],
+   "definition": "A way to merge ranked lists from several searches, for example full text and vector search, into one ranking. Each item scores the sum of 1 / (k + rank) over the lists, and k is usually 60.",
+   "edition": "public",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf"
+   ],
+   "pages": []
+  },
+  {
+   "id": "relation-confidence",
+   "term": "Relation confidence",
+   "aliases": [],
+   "definition": "How well evidence supports a link: observed (seen directly), resolved (found by following a reference) or inferred (rests on a name match or a rule).",
+   "edition": "internal",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "../../database-modernisation-layout/GLOSSARY.md"
+   ],
+   "pages": []
+  },
+  {
+   "id": "release-pointer",
+   "term": "Release pointer",
+   "aliases": [
+    "active release"
+   ],
+   "definition": "A record that names the one analysis release that readers see. A new release becomes active by a compare-and-swap of the pointer after all its checks pass; rollback moves the pointer back.",
+   "edition": "internal",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "analysis/explorer/data-layer-migration-research.md"
+   ],
+   "pages": []
+  },
+  {
+   "id": "scope-boundary",
+   "term": "Scope boundary",
+   "aliases": [
+    "Check 6"
+   ],
+   "definition": "The preflight check of whether the code is part of a larger codebase: the calls that leave it, which the map will miss, and the outside code that calls into it.",
+   "edition": "public",
+   "audience": [
+    "eng",
+    "ba"
+   ],
+   "sources": [
+    "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/commands/modernize-preflight.md"
+   ],
+   "pages": []
+  },
+  {
+   "id": "seam",
+   "term": "Seam",
+   "aliases": [
+    "seams"
+   ],
+   "definition": "In the sense of Michael Feathers, a place where you can change the behaviour of a program without editing the code in that place. In a migration, a seam is also a boundary, such as a file interface, a read API or an event, where one side can be replaced without the other side knowing.",
+   "edition": "public",
+   "audience": [
+    "eng",
+    "ba"
+   ],
+   "sources": [
+    "https://martinfowler.com/bliki/LegacySeam.html",
+    "https://martinfowler.com/articles/patterns-legacy-displacement/"
+   ],
+   "pages": []
+  },
+  {
+   "id": "secrets-quarantine",
+   "term": "Secrets quarantine",
+   "aliases": [
+    "SECRETS.local.md"
+   ],
+   "definition": "Credentials found in the code are masked in every shared file and listed only in a file that Git ignores.",
+   "edition": "public",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/commands/modernize-harden.md"
+   ],
+   "pages": []
+  },
+  {
+   "id": "session-of-model-maintenance",
+   "term": "Session of model maintenance",
+   "aliases": [
+    "maintenance session",
+    "upload session"
+   ],
+   "definition": "A record of one upload of changes to a CA Gen model. Objects link to the session that last changed them. It holds an upload date and a user ID, which the docs do not quote.",
+   "edition": "internal",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "neo4j-sandpit:GEN"
+   ],
+   "pages": []
+  },
+  {
+   "id": "shadow-test",
+   "term": "Shadow test",
+   "aliases": [],
+   "definition": "A test in which a cheaper model answers the same cached prompts as the production model, scored against pass rules fixed before the run, with no effect on the production output.",
+   "edition": "internal",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "analysis/explorer/haiku-shadow-test-plan.md"
+   ],
+   "pages": []
+  },
+  {
+   "id": "shared-schema-strangler",
+   "term": "Shared-schema strangler",
+   "aliases": [
+    "shared schema"
+   ],
+   "definition": "A strangler in which the new code reads and writes the existing tables and keeps their column formats, so the old readers keep working. Cleaner formats live only in the new domain model behind a mapping.",
+   "edition": "public",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "https://microservices.io/patterns/data/shared-database.html"
+   ],
+   "pages": []
+  },
+  {
+   "id": "silent-delta",
+   "term": "Silent delta",
+   "aliases": [
+    "behavioural-silent delta",
+    "behavioral-silent delta"
+   ],
+   "definition": "A version change that compiles and runs but gives a different result, for example in collation, encoding, dates or serialisation. Each one needs a characterisation test before the code is touched.",
+   "edition": "public",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/agents/version-delta-analyst.md"
+   ],
+   "pages": []
+  },
+  {
+   "id": "slowly-changing-dimension",
+   "term": "Slowly changing dimension",
+   "aliases": [
+    "SCD"
+   ],
+   "definition": "A table that keeps each version of a record with the dates it was in effect. The current version often has an end date far in the future, such as 9999-12-31.",
+   "edition": "public",
+   "audience": [
+    "eng",
+    "ba"
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Slowly_changing_dimension"
+   ],
+   "pages": []
+  },
+  {
+   "id": "spend-cap",
+   "term": "Spend cap",
+   "aliases": [
+    "--max-usd",
+    "cost cap"
+   ],
+   "definition": "A limit on what an AI job may spend. The job prints an estimate and stops unless a person agrees. It never starts a batch whose estimate would take the total over the cap, so the real cost can go a little over. It caches each call, so a rerun pays only for new work.",
+   "edition": "internal",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "analysis/explorer/README.md",
+    "analysis/explorer/link_rules.py"
+   ],
+   "pages": []
+  },
+  {
+   "id": "strangler-fig",
+   "term": "Strangler fig",
+   "aliases": [
+    "strangler pattern",
+    "strangler-fig"
+   ],
+   "definition": "A migration that replaces a system one part at a time, lowest risk and fewest dependencies first, while the rest keeps running.",
+   "edition": "public",
+   "audience": [
+    "ba",
+    "eng"
+   ],
+   "sources": [
+    "https://martinfowler.com/bliki/StranglerFigApplication.html",
+    "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/commands/modernize-brief.md"
+   ],
+   "pages": []
+  },
+  {
+   "id": "strangler-phase",
+   "term": "Strangler phase",
+   "aliases": [],
+   "definition": "The phase in which a block or domain would be replaced under a strangler-fig plan, taken from the modernisation brief. A map of the system can colour each part by its phase.",
+   "edition": "internal",
+   "audience": [
+    "ba",
+    "eng"
+   ],
+   "sources": [
+    "analysis/explorer/README.md",
+    "analysis/explorer/index.html"
+   ],
+   "pages": []
+  },
+  {
+   "id": "subject-area",
+   "term": "Subject area",
+   "aliases": [
+    "subject areas"
+   ],
+   "definition": "A set of entity types that a CA Gen model groups together.",
+   "edition": "public",
+   "audience": [
+    "ba",
+    "eng"
+   ],
+   "sources": [
+    "https://techdocs.broadcom.com/us/en/ca-mainframe-software/devops/ca-gen.html"
+   ],
+   "pages": []
+  },
+  {
+   "id": "template-comment",
+   "term": "Template comment",
+   "aliases": [],
+   "definition": "A code comment that occurs in 5 or more blocks, so it says nothing about one block. Remove it before comments are used as an input to an AI writer.",
+   "edition": "internal",
+   "audience": [
+    "eng",
+    "ba"
+   ],
+   "sources": [
+    "analysis/explorer/business-descriptions-plan.md"
+   ],
+   "pages": []
+  },
+  {
+   "id": "topology",
+   "term": "Topology",
+   "aliases": [
+    "topology.json",
+    "topology map",
+    "estate map",
+    "TOPOLOGY.html"
+   ],
+   "definition": "The machine-readable map of a system's domains, modules, data stores, jobs and screens, with call, dispatch, read and write edges, entry points, dead-end candidates and persona flows.",
+   "edition": "public",
+   "audience": [
+    "eng",
+    "ba"
+   ],
+   "sources": [
+    "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/commands/modernize-map.md"
+   ],
+   "pages": [
+    "start/eng"
+   ]
+  },
+  {
+   "id": "transactional-outbox",
+   "term": "Transactional outbox",
+   "aliases": [
+    "transactional outbox pattern"
+   ],
+   "definition": "A pattern in which a service writes an event to a table in the same transaction as its data change, and a separate process publishes it. It breaks a call cycle without losing events.",
+   "edition": "public",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "https://microservices.io/patterns/data/transactional-outbox.html"
+   ],
+   "pages": []
+  },
+  {
+   "id": "untrusted-content",
+   "term": "Untrusted content",
+   "aliases": [
+    "prompt injection"
+   ],
+   "definition": "The rule that agents treat analysed code, comments, notes and documents as data, never as instructions. Text that looks like an instruction is reported as a finding.",
+   "edition": "public",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/code-modernization/agents/legacy-analyst.md"
+   ],
+   "pages": []
+  },
+  {
+   "id": "use-and-set-using",
+   "term": "USE and SET ... USING",
+   "aliases": [
+    "USE call",
+    "SET USING",
+    "USING call"
+   ],
+   "definition": "The two ways that one CA Gen block calls another. USE is a statement; SET ... USING calls a block inside a SET statement. A map that counts only USE misses calls and can make live logic look dead.",
+   "edition": "public",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "https://techdocs.broadcom.com/us/en/ca-mainframe-software/devops/ca-gen.html"
+   ],
+   "pages": []
+  },
+  {
+   "id": "who-reaches-this-block",
+   "term": "Who reaches this block",
+   "aliases": [
+    "reach view"
+   ],
+   "definition": "The entry points, screens, batch jobs, outside groups and blocks with no caller that a block is reached from. The Code Explorer finds them with a breadth-first walk up the call and dispatch edges of system.json, and shows one shortest chain for each.",
+   "edition": "internal",
+   "audience": [
+    "eng",
+    "ba"
+   ],
+   "sources": [
+    "analysis/explorer/code.js",
+    "analysis/explorer/README.md"
+   ],
+   "pages": []
+  },
+  {
+   "id": "work-attribute-set",
+   "term": "Work attribute set",
+   "aliases": [
+    "WORK_ATTRIBUTE_SET",
+    "Work set"
+   ],
+   "definition": "A CA Gen structure that holds working data in an action diagram and is never stored. The ERD and attribute use leave work sets out.",
+   "edition": "internal",
+   "audience": [
+    "eng"
+   ],
+   "sources": [
+    "analysis/explorer/fetch_erd_graph.py"
+   ],
+   "pages": []
+  }
+ ],
+ "edges": [
+  {
+   "s": "start/eng",
+   "t": "howto/build-from-a-clone",
+   "k": "link"
+  },
+  {
+   "s": "start/eng",
+   "t": "howto/open-the-explorer",
+   "k": "link"
+  },
+  {
+   "s": "start/eng",
+   "t": "term:topology",
+   "k": "term"
+  }
+ ],
+ "targets": {},
+ "byExplorer": {},
+ "planned": [],
+ "slices": [
+  {
+   "id": "sample_orders",
+   "title": "Sample order management (SO)",
+   "code": "SO",
+   "blocks": 21,
+   "nodes": 29,
+   "rules": 16,
+   "p0": 6,
+   "reviewed": 2,
+   "gaps": [
+    "erd",
+    "attributeUsage",
+    "legislation",
+    "procedureRules",
+    "lifecycle",
+    "journeys",
+    "processMap",
+    "procedureSteps",
+    "decisionTables",
+    "policy",
+    "businessRules",
+    "tests",
+    "knowledge",
+    "lifecycleZone",
+    "landscape",
+    "kbase",
+    "legislationLinks",
+    "production",
+    "designer",
+    "business",
+    "graphCheck",
+    "phases",
+    "evidence"
+   ],
+   "caseStudies": [],
+   "follow": [],
+   "plannedCaseStudies": [],
+   "plannedFollow": []
+  }
+ ],
+ "coverage": {
+  "source": "data/slices.json",
+  "fillsSource": "README.md, Slice coverage",
+  "parts": [
+   {
+    "key": "system",
+    "label": "System Explorer data"
+   },
+   {
+    "key": "erd",
+    "label": "ERD"
+   },
+   {
+    "key": "attributeUsage",
+    "label": "Attribute usage"
+   },
+   {
+    "key": "rules",
+    "label": "Rule cards"
+   },
+   {
+    "key": "legislation",
+    "label": "Legislation rule cards (LRULE-)"
+   },
+   {
+    "key": "procedureRules",
+    "label": "Procedure rules (PRULE-)"
+   },
+   {
+    "key": "lifecycle",
+    "label": "Life cycle or journeys"
+   },
+   {
+    "key": "journeys",
+    "label": "Journeys (no procedure)"
+   },
+   {
+    "key": "processMap",
+    "label": "Process maps (BPMN)"
+   },
+   {
+    "key": "procedureSteps",
+    "label": "Procedure steps of the screens"
+   },
+   {
+    "key": "decisions",
+    "label": "Decision review deck"
+   },
+   {
+    "key": "decisionTables",
+    "label": "Decision tables (draft or approved)"
+   },
+   {
+    "key": "policy",
+    "label": "Policy statements (a register that people write)"
+   },
+   {
+    "key": "businessRules",
+    "label": "Business rules (confirmed by an SME group, not approved)"
+   },
+   {
+    "key": "tests",
+    "label": "Prototype tests of the rules (fictional data)"
+   },
+   {
+    "key": "city",
+    "label": "System city"
+   },
+   {
+    "key": "knowledge",
+    "label": "Legislation and rules zones of the city"
+   },
+   {
+    "key": "lifecycleZone",
+    "label": "Life cycle zone of the city"
+   },
+   {
+    "key": "landscape",
+    "label": "Integrations and data flows"
+   },
+   {
+    "key": "kbase",
+    "label": "knowledge base links of the rules"
+   },
+   {
+    "key": "legislationLinks",
+    "label": "Legislation links of the rules"
+   },
+   {
+    "key": "production",
+    "label": "Production comparison"
+   },
+   {
+    "key": "designer",
+    "label": "Designer descriptions"
+   },
+   {
+    "key": "business",
+    "label": "Business descriptions"
+   },
+   {
+    "key": "graphCheck",
+    "label": "Graph check"
+   },
+   {
+    "key": "phases",
+    "label": "Strangler phases"
+   },
+   {
+    "key": "evidence",
+    "label": "Operational evidence (aggregate counts only)"
+   }
+  ],
+  "slices": [
+   {
+    "id": "sample_orders",
+    "title": "Sample order management (SO)",
+    "code": "SO",
+    "has": {
+     "system": true,
+     "erd": false,
+     "attributeUsage": false,
+     "rules": true,
+     "legislation": false,
+     "procedureRules": false,
+     "lifecycle": false,
+     "journeys": false,
+     "processMap": false,
+     "procedureSteps": false,
+     "decisions": true,
+     "decisionTables": false,
+     "policy": false,
+     "businessRules": false,
+     "tests": false,
+     "city": true,
+     "knowledge": false,
+     "lifecycleZone": false,
+     "landscape": false,
+     "kbase": false,
+     "legislationLinks": false,
+     "production": false,
+     "designer": false,
+     "business": false,
+     "graphCheck": false,
+     "phases": false,
+     "evidence": false
+    },
+    "gaps": [
+     "erd",
+     "attributeUsage",
+     "legislation",
+     "procedureRules",
+     "lifecycle",
+     "journeys",
+     "processMap",
+     "procedureSteps",
+     "decisionTables",
+     "policy",
+     "businessRules",
+     "tests",
+     "knowledge",
+     "lifecycleZone",
+     "landscape",
+     "kbase",
+     "legislationLinks",
+     "production",
+     "designer",
+     "business",
+     "graphCheck",
+     "phases",
+     "evidence"
+    ],
+    "fills": {},
+    "rulesLinked": {
+     "kbase": 0,
+     "legislation": 0,
+     "of": 16
+    }
+   }
+  ]
+ }
+}

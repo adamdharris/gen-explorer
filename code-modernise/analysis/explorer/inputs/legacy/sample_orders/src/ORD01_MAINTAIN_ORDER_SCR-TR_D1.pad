@@ -1,0 +1,66 @@
+       +->   ORD01_MAINTAIN_ORDER_SCR   12/03/2024  09:25  (SAMPLE DEV1)
+       !       IMPORTS:
+       !         Entity View import customer (Transient, Optional, Import only)
+       !           id (Number 9, Optional)
+       !           name (Text 40, Optional)
+       !           credit_limit (Number 9.2, Optional)
+       !           status (Text 1, Optional)
+       !         Entity View import order_header (Transient, Optional, Import only)
+       !           id (Number 9, Optional)
+       !           customer_id (Number 9, Optional)
+       !           status (Text 1, Optional)
+       !           order_date (Date, Optional)
+       !           total_amount (Number 9.2, Optional)
+       !           discount_pct (Number 3.1, Optional)
+       !         Entity View import order_line (Transient, Optional, Import only)
+       !           id (Number 9, Optional)
+       !           order_id (Number 9, Optional)
+       !           product_id (Number 9, Optional)
+       !           quantity (Number 5, Optional)
+       !           line_amount (Number 9.2, Optional)
+       !         Work View import g_all_work (Transient, Optional, Import only)
+       !           user_id (Text 8, Optional)
+       !           timestamp (Timestamp, Optional)
+       !       EXPORTS:
+       !         Work View export g_error_work (Transient, Export only)
+       !           error_message (Text 110)
+       !         Work View export g_all_work (Transient, Export only)
+       !           user_id (Text 8)
+       !           timestamp (Timestamp)
+       !       ENTITY ACTIONS:
+       !       LOCALS:
+       !
+       !     PROCEDURE STATEMENTS
+       !
+     1 !  NOTE:
+     1 !  <<REL=01.0,VER=001,CHG=0000,SAMPLE,01012024>>
+     1 !  initial version (synthetic sample)
+     1 !
+     2 !  NOTE:
+     2 !  Order maintenance screen.
+     2 !
+     3 !  +->CASE OF COMMAND
+     4 !  +> CASE "ADD"
+     5 !  !  USE ord_add_order
+     5 !  !     WHICH IMPORTS: Entity View import order_header TO Entity View import order_header
+     5 !  !     WHICH EXPORTS: <none> FROM Work View export g_error_work
+     5 !
+     6 !  +> CASE "UPDATE"
+     7 !  !  USE ord_upd_order
+     7 !  !     WHICH IMPORTS: Entity View import order_header TO Entity View import order_header
+     7 !  !     WHICH EXPORTS: <none> FROM Work View export g_error_work
+     7 !
+     8 !  +> CASE "CANCEL"
+     9 !  !  USE ord_cancel_order
+     9 !  !     WHICH IMPORTS: Entity View import order_header TO Entity View import order_header
+     9 !  !     WHICH EXPORTS: <none> FROM Work View export g_error_work
+     9 !
+    10 !  +> CASE "CLEAR"
+    11 !  !  EXIT STATE IS gb017i_clear_successful
+    11 !
+    12<------ESCAPE
+    12 !  +--
+    12 !
+    13 !  COMMAND IS "DISPLAY"
+    13 !
+       +---

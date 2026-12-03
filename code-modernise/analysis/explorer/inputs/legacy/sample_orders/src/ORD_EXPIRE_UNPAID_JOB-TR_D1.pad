@@ -1,0 +1,32 @@
+       +->   ORD_EXPIRE_UNPAID_JOB   12/03/2024  09:25  (SAMPLE DEV1)
+       !       IMPORTS:
+       !         Entity View import order_header (Transient, Optional, Import only)
+       !           id (Number 9, Optional)
+       !           customer_id (Number 9, Optional)
+       !           status (Text 1, Optional)
+       !           order_date (Date, Optional)
+       !           total_amount (Number 9.2, Optional)
+       !           discount_pct (Number 3.1, Optional)
+       !       EXPORTS:
+       !         Work View export g_error_work (Transient, Export only)
+       !           error_message (Text 110)
+       !       ENTITY ACTIONS:
+       !       LOCALS:
+       !
+       !     PROCEDURE STATEMENTS
+       !
+     1 !  NOTE:
+     1 !  <<REL=01.0,VER=001,CHG=0000,SAMPLE,01012024>>
+     1 !  initial version (synthetic sample)
+     1 !
+     2 !  NOTE:
+     2 !  Nightly batch: cancel orders left unpaid for 14 days.
+     2 !
+     3 !  +->READ EACH order_header WHERE order_header status = "N" AND order_header order_date < current date - 14
+     4 !  !  USE ord_cancel_order
+     4 !  !     WHICH IMPORTS: Entity View import order_header TO Entity View import order_header
+     4 !  !     WHICH EXPORTS: <none> FROM Work View export g_error_work
+     4 !
+     4 !  +--
+     4 !
+       +---

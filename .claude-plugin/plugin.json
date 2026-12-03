@@ -1,0 +1,9 @@
+{
+  "name": "ca-gen-explorer",
+  "version": "0.2.0",
+  "description": "Open, explain, review and refresh the CA Gen System Explorer and Code Explorer: blocks, business descriptions and rule cards with reviewer verdicts.",
+  "license": "MIT",
+  "author": {
+    "name": "gen-explorer"
+  }
+}

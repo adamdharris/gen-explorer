@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CA Gen ERD (prototype)</title>
+<link rel="stylesheet" href="explorer.css">
+<link rel="stylesheet" href="erd.css">
+<script src="vendor/d3.v7.9.0.min.js"></script>
+</head>
+<body class="viz-root">
+<nav class="snav"></nav>
+<div class="content">
+<header class="top">
+  <h1>ERD</h1>
+  <input type="search" id="pick" list="entity-list" placeholder="Find an entity type or a table" aria-label="Find an entity type">
+  <datalist id="entity-list"></datalist>
+  <span class="spacer"></span>
+</header>
+<nav class="trail" id="trail" aria-label="Breadcrumb"></nav>
+<div class="filters" id="bar" role="toolbar" aria-label="ERD">
+  <span id="zoom-slot"></span>
+  <span class="spacer"></span>
+  <span id="more-slot"></span>
+</div>
+<!-- The view panel (common.js viewPanel) gets these controls. erd.js moves them in. -->
+<div id="erd-controls" hidden>
+  <select id="mode" aria-label="Which entity types to show"></select>
+  <button type="button" id="choose" class="erd-btn" title="Pick the entity types from a table, with search and check boxes">Choose entity types…</button>
+  <select id="depth" aria-label="Depth"><option value="1">Direct neighbours</option><option value="2">Two steps</option></select>
+  <select id="steps" aria-label="Most steps on a path"><option value="1">1 step</option><option value="2">2 steps</option><option value="3">3 steps</option><option value="4">4 steps</option></select>
+  <select id="attrs" aria-label="Attributes"><option value="keys">Keys only</option><option value="all">All attributes</option><option value="none">Names only</option></select>
+  <select id="names" aria-label="Names"><option value="code">Code names</option><option value="words">Words</option></select>
+  <select id="lines" aria-label="Lines"><option value="right">Right-angle</option><option value="straight">Straight</option></select>
+</div>
+<div class="erd-list" id="list" hidden></div>
+<section class="erd-picker" id="picker" hidden aria-label="Choose entity types"></section>
+<main class="view-work">
+  <div class="stage" id="stage"></div>
+  <aside class="panel" id="panel"></aside>
+</main>
+<footer class="ai-note" id="ai-note"></footer>
+</div>
+<script type="module" src="erd.js"></script>
+</body>
+</html>

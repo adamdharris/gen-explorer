@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Case life cycle: sample orders (prototype)</title>
+<link rel="stylesheet" href="explorer.css">
+<link rel="stylesheet" href="legislation.css">
+<link rel="stylesheet" href="rules.css">
+<link rel="stylesheet" href="vendor/bpmn-js/diagram-js.css">
+<link rel="stylesheet" href="vendor/bpmn-js/bpmn-js.css">
+<link rel="stylesheet" href="vendor/bpmn-js/diagram-js-minimap.css">
+<link rel="stylesheet" href="lifecycle.css">
+<script src="vendor/d3.v7.9.0.min.js"></script>
+<!-- The Process map view: bpmn-js 18.31.1 (bpmn.io License) and diagram-js-minimap 5.6.0 (MIT). See vendor/bpmn-js/VERSIONS.txt. -->
+<script src="vendor/bpmn-js/bpmn-navigated-viewer.production.min.js"></script>
+<script src="vendor/bpmn-js/diagram-minimap.umd.prod.js"></script>
+</head>
+<body class="viz-root">
+<nav class="snav"></nav>
+<div class="content">
+<header class="top">
+  <h1>Life cycle</h1>
+  <span class="spacer"></span>
+</header>
+<div class="filters">
+  <span class="tabs" role="group" aria-label="Steps to show" id="show"></span>
+  <span id="bpmn-slot"></span>
+  <span class="spacer"></span>
+  <span id="legend" class="lc-legend"></span>
+</div>
+<main class="rules-layout">
+  <div class="leg-main lc-board" id="board"></div>
+  <aside class="panel rules-inspect" id="inspect" hidden aria-label="Stage or step panel"></aside>
+</main>
+<footer class="ai-note" id="ai-note"></footer>
+</div>
+<script type="module" src="lifecycle.js"></script>
+</body>
+</html>

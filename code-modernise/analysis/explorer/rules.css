@@ -1,0 +1,56 @@
+/* The Rules page (rules.html). It also uses the list styles of legislation.css. The rule type, the linked rules and
+   the SME question are in explorer.css, because the System city shows a rule card too. */
+.rules-types label { margin-right: 10px; }
+.leg-list > li.type-legislation { border-left-style: double; }
+.leg-list > li.type-procedure { border-left-style: dashed; }
+/* The inspection panel: a linked rule or a context rule opens here, and the list keeps its place. */
+main.rules-layout { flex: 1; display: flex; min-height: 0; position: relative; }
+.rules-layout .leg-main { min-width: 0; max-width: none; padding-bottom: 0; }   /* fill the width, so the panel sits on the right edge */
+/* Thin scroll bars that show only when the pointer is on the list or the panel. */
+.rules-layout .leg-main, aside.rules-inspect { scrollbar-width: thin; scrollbar-color: transparent transparent; }
+.rules-layout .leg-main:hover, aside.rules-inspect:hover { scrollbar-color: var(--axis) transparent; }
+.rules-layout .leg-main::-webkit-scrollbar, aside.rules-inspect::-webkit-scrollbar { width: 6px; }
+.rules-layout .leg-main::-webkit-scrollbar-thumb, aside.rules-inspect::-webkit-scrollbar-thumb { background: transparent; border-radius: 3px; }
+.rules-layout .leg-main:hover::-webkit-scrollbar-thumb, aside.rules-inspect:hover::-webkit-scrollbar-thumb { background: var(--axis); }
+aside.rules-inspect { width: 440px; }
+aside.rules-inspect[hidden] { display: none; }
+aside.rules-inspect h2 { word-break: normal; margin-top: 6px; }
+aside.rules-inspect .leg-body div { margin: 4px 0; }
+aside.rules-inspect blockquote { margin: 4px 0; padding: 2px 8px; border-left: 2px solid var(--grid); font-style: italic; }
+.inspect-bar { display: flex; gap: 6px; align-items: center; margin-bottom: 6px; }
+.inspect-bar button { font: inherit; padding: 2px 8px; border: 1px solid var(--axis); border-radius: 6px; background: var(--surface-1); color: inherit; cursor: pointer; }
+/* Back to top: a round button at the foot of the list and of the panel. */
+.to-top { position: absolute; bottom: 10px; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--axis);
+  background: var(--surface-1); color: var(--text-secondary); font: 16px/1 system-ui, sans-serif; cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .15); opacity: 0; pointer-events: none; transition: opacity .2s; }
+.to-top.on { opacity: 1; pointer-events: auto; }
+.to-top:hover { color: var(--text-primary); border-color: var(--series-1); }
+.to-top:focus-visible { outline: 2px solid var(--series-1); outline-offset: 1px; }
+.to-top.for-list { right: 20px; }
+/* At the end of the list, Show more sits on the same bottom row as the back to top button: 10 px from the foot. */
+.rules-layout .leg-more { margin: 12px 0 0; padding-bottom: 10px; }
+.rules-layout.inspecting .to-top.for-list { right: calc(440px + 20px); }
+.to-top.for-panel { right: 20px; display: none; }
+.rules-layout.inspecting .to-top.for-panel { display: block; }
+/* Panel: a fixed header with the tabs, then the body of the tab. */
+.inspect-head { position: sticky; top: -12px; z-index: 1; margin: -12px -16px 0; padding: 12px 16px 0; background: var(--surface-1);
+  border-bottom: 1px solid var(--grid); }
+.inspect-tabs { margin: 8px 0 -1px; }
+.inspect-head .ph { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
+.inspect-body { padding-top: 6px; }
+.inspect-body h3:first-child { margin-top: 4px; }
+/* The links table of the panel: confirmed links, then context links. */
+.link-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.link-table th { text-align: left; font-weight: 600; color: var(--text-muted); border-bottom: 1px solid var(--grid); padding: 3px 6px 3px 0; }
+.link-table td { padding: 3px 6px 3px 0; vertical-align: top; border-bottom: 1px solid var(--grid); }
+.link-table tr.rel-row:has(+ .why-row) td { border-bottom: 0; }
+.link-table .why-row td { padding-top: 0; padding-bottom: 5px; }
+.link-table td:first-child, .link-table .rel-row td:nth-child(3), .link-table .rel-row td:nth-child(4) { white-space: nowrap; }
+.link-table .rel { min-width: 0; font-size: 11px; }
+.link-table .rel.supports { color: var(--good); }
+.link-table .rel.conflicts { color: var(--critical); font-weight: 600; }
+/* The SME review of a card and the read-only handoff: this page shows verdicts and never records them. */
+.rule-review { margin-top: 8px !important; padding: 6px 8px; border: 1px solid var(--grid); border-radius: 4px; }
+.rule-review p { margin: 4px 0 0; }
+.read-only { display: inline-block; padding: 0 6px; border: 1px dashed var(--axis); border-radius: 8px; font-size: 11px; color: var(--text-secondary); }
+.review-handoff { padding: 6px 8px; border-left: 3px solid var(--axis); background: var(--surface-1); }

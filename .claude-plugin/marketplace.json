@@ -1,0 +1,14 @@
+{
+  "name": "ca-gen-explorer-marketplace",
+  "description": "The CA Gen explorer plugin for legacy code analysis and modernisation.",
+  "owner": {
+    "name": "gen-explorer"
+  },
+  "plugins": [
+    {
+      "name": "ca-gen-explorer",
+      "source": "./",
+      "description": "The CA Gen explorer skills: open, explain, review (a person approves each verdict) and refresh."
+    }
+  ]
+}

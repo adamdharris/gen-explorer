@@ -1,0 +1,26 @@
+/* The legislation coverage page (legislation.html). The colours come from explorer.css. */
+.leg-main { display: block; flex: 1 1 auto; overflow: auto; padding: 8px 16px 24px; max-width: 1100px; }
+.leg-main .leg-head p { margin: 4px 0; }
+.leg-stats { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+.leg-stat { padding: 6px 10px; border: 1px solid var(--grid); border-radius: 6px; background: var(--surface-1); }
+.leg-stat b { display: block; font-size: 18px; }
+.leg-list { list-style: none; margin: 0; padding: 0; }
+.leg-list > li { margin: 6px 0; padding: 4px 8px; border-left: 3px solid var(--axis); }
+.leg-list > li.p0 { border-left-color: var(--series-1); }
+.leg-list > li.conflict { border-left-color: var(--warning); }
+.leg-list details > summary { cursor: pointer; }
+.leg-list .leg-body { margin: 4px 0 6px 12px; }
+.leg-list .leg-body div { margin: 2px 0; }
+.leg-list blockquote { margin: 4px 0; padding: 2px 8px; border-left: 2px solid var(--grid); font-style: italic; }
+.leg-list li.focus { background: var(--highlight); }
+.leg-more { display: flex; justify-content: center; margin: 12px 0 28px; }
+.leg-more button { font: inherit; font-size: 12px; padding: 6px 18px; border: 1px solid var(--grid); border-radius: 999px;
+  background: var(--surface-1); color: var(--text-secondary); cursor: pointer; box-shadow: 0 1px 2px rgba(0, 0, 0, .06);
+  transition: border-color .15s, color .15s, box-shadow .15s; }
+.leg-more button:hover { border-color: var(--series-1); color: var(--text-primary); box-shadow: 0 1px 4px rgba(0, 0, 0, .12); }
+.leg-more button:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+/* The tiles are filters (legislation.html and rules.html). */
+button.leg-stat { font: inherit; color: inherit; text-align: left; cursor: pointer; }
+button.leg-stat:hover { border-color: var(--axis); }
+button.leg-stat.on { border-color: var(--series-1); box-shadow: inset 0 -3px 0 var(--series-1); }
+button.leg-stat:focus-visible { outline: 2px solid var(--series-1); outline-offset: 1px; }

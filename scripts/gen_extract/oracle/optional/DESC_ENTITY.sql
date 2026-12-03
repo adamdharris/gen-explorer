@@ -1,0 +1,6 @@
+SELECT
+    "MODEL_ID",
+    "ENT_NAME",
+    "ENT_DESC",
+    "OBJECT_ID"
+FROM "ENCY"."DESC_ENTITY";
